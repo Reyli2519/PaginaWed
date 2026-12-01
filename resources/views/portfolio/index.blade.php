@@ -9,6 +9,8 @@
 
 @push('modals')
   @include('modals.system-detail')
-  @include('modals.add-system')
-  @include('modals.brand-settings')
+  @auth
+    @include('modals.add-system')
+    @include('modals.brand-settings')
+  @endauth
 @endpush

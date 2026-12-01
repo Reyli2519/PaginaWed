@@ -12,23 +12,35 @@
       <a href="{{ route('portfolio.index') }}#sistemas" class="hover:text-emerald-400 transition-colors">Sistemas</a>
       <a href="{{ route('portfolio.index') }}#servicios" class="hover:text-emerald-400 transition-colors">Servicios</a>
       <a href="{{ route('portfolio.index') }}#contacto" class="hover:text-emerald-400 transition-colors">Contacto</a>
-      <a href="{{ route('messages.index') }}" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
-        <span>Mensajes</span>
-        @if (($unreadMessagesCount ?? 0) > 0)
-          <span class="rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-            {{ $unreadMessagesCount }}
-          </span>
-        @endif
-      </a>
+      @auth
+        <a href="{{ route('messages.index') }}" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+          <span>Mensajes</span>
+          @if (($unreadMessagesCount ?? 0) > 0)
+            <span class="rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
+              {{ $unreadMessagesCount }}
+            </span>
+          @endif
+        </a>
+      @endauth
     </nav>
 
     <div class="flex items-center gap-2">
-      @if (request()->routeIs('portfolio.index'))
-        <button data-open-brand-modal type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-medium text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
-          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
-          <span class="hidden sm:inline">Personalizar</span>
-        </button>
-      @endif
+      @auth
+        @if (request()->routeIs('portfolio.index'))
+          <button data-open-brand-modal type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-medium text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+            <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">Personalizar</span>
+          </button>
+        @endif
+
+        <form action="{{ route('logout') }}" method="POST" class="hidden sm:inline-flex">
+          @csrf
+          <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-300 transition-colors">
+            <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+            <span>Salir</span>
+          </button>
+        </form>
+      @endauth
 
       <a href="{{ route('portfolio.index') }}#contacto" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors">
         Cotizar proyecto
@@ -47,9 +59,17 @@
       <a href="{{ route('portfolio.index') }}#sistemas" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Sistemas</a>
       <a href="{{ route('portfolio.index') }}#servicios" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Servicios</a>
       <a href="{{ route('portfolio.index') }}#contacto" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Contacto</a>
-      <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">
-        Mensajes @if (($unreadMessagesCount ?? 0) > 0) ({{ $unreadMessagesCount }}) @endif
-      </a>
+      @auth
+        <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">
+          Mensajes @if (($unreadMessagesCount ?? 0) > 0) ({{ $unreadMessagesCount }}) @endif
+        </a>
+        <form action="{{ route('logout') }}" method="POST" class="pt-1">
+          @csrf
+          <button type="submit" class="w-full text-left rounded-lg px-3 py-2 text-rose-300 hover:bg-rose-500/10">
+            Cerrar sesión
+          </button>
+        </form>
+      @endauth
     </div>
   </div>
 </header>

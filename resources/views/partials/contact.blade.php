@@ -4,38 +4,53 @@
       <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Contacto directo</span>
       <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Hablemos sobre tu próximo sistema</h2>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-        Puedes editar estos datos desde el botón <strong class="text-slate-200">Personalizar</strong> y se guardarán automáticamente en la base de datos.
+        Escríbenos directamente por correo, WhatsApp o envíanos los detalles de tu proyecto en el formulario y te responderemos a la brevedad.
       </p>
 
       <div class="mt-7 space-y-3.5">
-        <div class="glass-card flex items-center justify-between rounded-xl p-4">
+        <div class="glass-card flex items-center justify-between gap-3 rounded-xl p-4">
           <div class="flex items-center gap-3 min-w-0">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
               <i data-lucide="mail" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0">
               <p class="text-xs text-slate-400">Correo electrónico</p>
-              <p class="truncate text-sm font-medium text-white">{{ $brand->email }}</p>
+              <a href="mailto:{{ $brand->email }}" class="truncate block text-sm font-medium text-white hover:text-emerald-300 transition-colors">
+                {{ $brand->email }}
+              </a>
             </div>
           </div>
-          <button type="button" data-copy-value="{{ $brand->email }}" data-copy-label="Correo" class="copy-btn rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+          <button type="button" data-copy-value="{{ $brand->email }}" data-copy-label="Correo" class="copy-btn shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
             Copiar
           </button>
         </div>
 
-        <div class="glass-card flex items-center justify-between rounded-xl p-4">
+        <div class="glass-card flex items-center justify-between gap-3 rounded-xl p-4">
           <div class="flex items-center gap-3 min-w-0">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
               <i data-lucide="message-circle" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0">
               <p class="text-xs text-slate-400">WhatsApp / Teléfono</p>
-              <p class="truncate text-sm font-medium text-white">{{ $brand->phone }}</p>
+              @if ($brand->whatsapp_href)
+                <a href="{{ $brand->whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="truncate block text-sm font-medium text-emerald-300 hover:underline">
+                  {{ $brand->phone }}
+                </a>
+              @else
+                <p class="truncate text-sm font-medium text-white">{{ $brand->phone }}</p>
+              @endif
             </div>
           </div>
-          <button type="button" data-copy-value="{{ $brand->phone }}" data-copy-label="Teléfono" class="copy-btn rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
-            Copiar
-          </button>
+          <div class="flex shrink-0 items-center gap-1.5">
+            @if ($brand->whatsapp_href)
+              <a href="{{ $brand->whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition-colors">
+                WhatsApp
+              </a>
+            @endif
+            <button type="button" data-copy-value="{{ $brand->phone }}" data-copy-label="Teléfono" class="copy-btn rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+              Copiar
+            </button>
+          </div>
         </div>
 
         <div class="glass-card flex items-center justify-between rounded-xl p-4">
@@ -60,6 +75,10 @@
     <!-- Formulario de contacto persistente en BD -->
     <form action="{{ route('contact.store') }}" method="POST" class="glass-card rounded-2xl p-6 space-y-4">
       @csrf
+      <div class="hidden" aria-hidden="true">
+        <label for="website">Sitio web</label>
+        <input id="website" name="website" type="text" value="" tabindex="-1" autocomplete="off" />
+      </div>
       <h3 class="text-base font-semibold text-white">Enviar mensaje rápido</h3>
 
       <div>

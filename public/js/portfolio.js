@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       if (!detailModal) return;
 
+      const systemId = btn.dataset.systemId || '';
       const title = btn.dataset.title || '';
       const category = btn.dataset.category || '';
       const status = btn.dataset.status || '';
@@ -169,14 +170,17 @@ document.addEventListener('DOMContentLoaded', () => {
         modalDemoLink.href = demoUrl;
         modalDemoLink.target = '_blank';
         modalDemoLink.textContent = 'Abrir demo';
+        modalDemoLink.dataset.contactSystemId = '';
       } else if (repoUrl) {
         modalDemoLink.href = repoUrl;
         modalDemoLink.target = '_blank';
         modalDemoLink.textContent = 'Abrir repositorio';
+        modalDemoLink.dataset.contactSystemId = '';
       } else {
         modalDemoLink.href = '#contacto';
         modalDemoLink.removeAttribute('target');
         modalDemoLink.textContent = 'Solicitar demo por contacto';
+        modalDemoLink.dataset.contactSystemId = systemId;
       }
 
       if (modalRepoLink) {
@@ -199,6 +203,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-close-detail-modal]').forEach((btn) => {
     btn.addEventListener('click', () => toggleModal('detail-modal', false));
   });
+
+  if (modalDemoLink) {
+    modalDemoLink.addEventListener('click', () => {
+      if (modalDemoLink.getAttribute('href') === '#contacto') {
+        const contactSelect = document.getElementById('system_project_id');
+        if (contactSelect && modalDemoLink.dataset.contactSystemId) {
+          contactSelect.value = modalDemoLink.dataset.contactSystemId;
+        }
+        toggleModal('detail-modal', false);
+      }
+    });
+  }
 
   // Cerrar modales al hacer clic fuera o con Escape
   ['detail-modal', 'add-system-modal', 'brand-modal'].forEach((id) => {

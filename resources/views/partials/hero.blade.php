@@ -20,10 +20,17 @@
           <i data-lucide="layout-grid" class="h-4 w-4"></i>
           Explorar sistemas
         </a>
-        <button data-open-add-modal type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors">
-          <i data-lucide="plus-circle" class="h-4 w-4"></i>
-          Publicar nuevo sistema
-        </button>
+        @auth
+          <button data-open-add-modal type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors">
+            <i data-lucide="plus-circle" class="h-4 w-4"></i>
+            Publicar nuevo sistema
+          </button>
+        @else
+          <a href="#contacto" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors">
+            <i data-lucide="message-square" class="h-4 w-4"></i>
+            Solicitar cotización
+          </a>
+        @endauth
       </div>
     </div>
   </div>

@@ -40,6 +40,7 @@
     <button
       type="button"
       data-open-system-detail
+      data-system-id="{{ $system->id }}"
       data-title="{{ $system->title }}"
       data-category="{{ $system->category?->name ?? 'Sistema' }}"
       data-status="{{ $system->status }}"

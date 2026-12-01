@@ -21,7 +21,9 @@ class PortfolioController extends Controller
             ->latest()
             ->get();
         $services = Service::query()->orderBy('sort_order')->get();
-        $unreadMessagesCount = ContactMessage::query()->where('status', 'nuevo')->count();
+        $unreadMessagesCount = auth()->check()
+            ? ContactMessage::query()->where('status', 'nuevo')->count()
+            : 0;
 
         return view('portfolio.index', compact(
             'brand',
