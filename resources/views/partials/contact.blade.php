@@ -96,8 +96,9 @@
           <label for="system_project_id" class="block text-xs font-medium text-slate-300 mb-1.5">Sistema de interés (opcional)</label>
           <select id="system_project_id" name="system_project_id" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
             <option value="">Consulta general / Sistema a medida</option>
+            @php $selectedSystemId = old('system_project_id', request()->query('sistema')); @endphp
             @foreach ($systems as $sys)
-              <option value="{{ $sys->id }}" @selected(old('system_project_id') == $sys->id)>{{ $sys->title }}</option>
+              <option value="{{ $sys->id }}" @selected($selectedSystemId == $sys->id)>{{ $sys->title }}</option>
             @endforeach
           </select>
         </div>
