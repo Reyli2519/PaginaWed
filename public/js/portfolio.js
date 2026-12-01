@@ -92,11 +92,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Utilidades para modales
+  const modalIds = ['detail-modal', 'add-system-modal', 'edit-system-modal', 'brand-modal'];
+
+  function syncBodyScrollLock() {
+    const anyOpen = modalIds.some((id) => {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains('hidden');
+    });
+    document.body.classList.toggle('overflow-hidden', anyOpen);
+  }
+
   function toggleModal(modalId, show) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
     modal.classList.toggle('hidden', !show);
+    syncBodyScrollLock();
   }
+
+  // Reabrir automáticamente un modal si falló su validación en Laravel
+  modalIds.forEach((id) => {
+    const modal = document.getElementById(id);
+    if (modal && modal.dataset.openOnLoad === '1') {
+      toggleModal(id, true);
+    }
+  });
 
   // Modal Agregar Sistema
   document.querySelectorAll('[data-open-add-modal]').forEach((btn) => {
@@ -104,6 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('[data-close-add-modal]').forEach((btn) => {
     btn.addEventListener('click', () => toggleModal('add-system-modal', false));
+  });
+
+  // Modal Editar Sistema
+  document.querySelectorAll('[data-close-edit-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => toggleModal('edit-system-modal', false));
   });
 
   // Modal Personalizar Marca
@@ -125,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCoverWrap = document.getElementById('modal-cover-wrap');
   const modalCoverImg = document.getElementById('modal-cover-img');
   const deleteForm = document.getElementById('delete-system-form');
+  const openEditBtn = document.getElementById('open-edit-system-btn');
+  let activeSystemData = null;
 
   document.querySelectorAll('[data-open-system-detail]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -133,11 +159,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const systemId = btn.dataset.systemId || '';
       const title = btn.dataset.title || '';
       const category = btn.dataset.category || '';
+      const categoryId = btn.dataset.categoryId || '';
       const status = btn.dataset.status || '';
       const description = btn.dataset.description || '';
+      const tagsCsv = btn.dataset.tagsCsv || '';
       const demoUrl = btn.dataset.demoUrl || '';
       const repoUrl = btn.dataset.repoUrl || '';
       const coverUrl = btn.dataset.coverUrl || '';
+      const updateUrl = btn.dataset.updateUrl || '';
       const deleteUrl = btn.dataset.deleteUrl || '';
       let tags = [];
       try {
@@ -145,6 +174,19 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (_) {
         tags = [];
       }
+
+      activeSystemData = {
+        systemId,
+        title,
+        categoryId,
+        status,
+        description,
+        tagsCsv,
+        demoUrl,
+        repoUrl,
+        coverUrl,
+        updateUrl,
+      };
 
       modalCategory.textContent = `${category} · ${status}`;
       modalTitle.textContent = title;
@@ -216,8 +258,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (openEditBtn) {
+    openEditBtn.addEventListener('click', () => {
+      if (!activeSystemData || !activeSystemData.updateUrl) return;
+
+      const editForm = document.getElementById('edit-system-form');
+      const actionBackup = document.getElementById('edit-sys-action-backup');
+      const titleInput = document.getElementById('edit-sys-title');
+      const catSelect = document.getElementById('edit-sys-cat');
+      const statusSelect = document.getElementById('edit-sys-status');
+      const descInput = document.getElementById('edit-sys-desc');
+      const tagsInput = document.getElementById('edit-sys-tags');
+      const urlInput = document.getElementById('edit-sys-url');
+      const repoInput = document.getElementById('edit-sys-repo');
+      const removeCoverWrap = document.getElementById('edit-remove-cover-wrap');
+      const removeCoverCheckbox = document.getElementById('edit-remove-cover');
+
+      if (editForm) editForm.action = activeSystemData.updateUrl;
+      if (actionBackup) actionBackup.value = activeSystemData.updateUrl;
+      if (titleInput) titleInput.value = activeSystemData.title;
+      if (catSelect) catSelect.value = activeSystemData.categoryId;
+      if (statusSelect) statusSelect.value = activeSystemData.status;
+      if (descInput) descInput.value = activeSystemData.description;
+      if (tagsInput) tagsInput.value = activeSystemData.tagsCsv;
+      if (urlInput) urlInput.value = activeSystemData.demoUrl;
+      if (repoInput) repoInput.value = activeSystemData.repoUrl;
+      if (removeCoverCheckbox) removeCoverCheckbox.checked = false;
+      if (removeCoverWrap) {
+        removeCoverWrap.classList.toggle('hidden', !activeSystemData.coverUrl);
+        removeCoverWrap.classList.toggle('flex', Boolean(activeSystemData.coverUrl));
+      }
+
+      toggleModal('detail-modal', false);
+      toggleModal('edit-system-modal', true);
+    });
+  }
+
   // Cerrar modales al hacer clic fuera o con Escape
-  ['detail-modal', 'add-system-modal', 'brand-modal'].forEach((id) => {
+  modalIds.forEach((id) => {
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.addEventListener('click', (e) => {
@@ -227,9 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      toggleModal('detail-modal', false);
-      toggleModal('add-system-modal', false);
-      toggleModal('brand-modal', false);
+      modalIds.forEach((id) => toggleModal(id, false));
     }
   });
 

@@ -1,5 +1,5 @@
-<div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-  <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl">
+<div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto">
+  <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl my-auto">
     <div class="flex items-start justify-between gap-4">
       <div>
         <span id="modal-category" class="inline-block rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300"></span>
@@ -23,14 +23,20 @@
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
       @auth
-        <form id="delete-system-form" method="POST" action="" onsubmit="return confirm('¿Seguro que deseas eliminar este sistema de la base de datos?');">
-          @csrf
-          @method('DELETE')
-          <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10">
-            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-            Eliminar sistema
+        <div class="flex items-center gap-2">
+          <button id="open-edit-system-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-cyan-500/10">
+            <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+            Editar
           </button>
-        </form>
+          <form id="delete-system-form" method="POST" action="" onsubmit="return confirm('¿Seguro que deseas eliminar este sistema de la base de datos?');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10">
+              <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              Eliminar
+            </button>
+          </form>
+        </div>
       @else
         <span></span>
       @endauth

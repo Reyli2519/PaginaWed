@@ -11,16 +11,39 @@ use Illuminate\View\View;
 
 class ContactMessageController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         $brand = BrandSetting::current();
+        $activeStatus = $request->query('status');
+        $allowedStatuses = ['nuevo', 'leido', 'respondido'];
+
+        if (! in_array($activeStatus, $allowedStatuses, true)) {
+            $activeStatus = null;
+        }
+
         $messages = ContactMessage::query()
             ->with('systemProject')
+            ->when($activeStatus, fn ($query) => $query->where('status', $activeStatus))
             ->latest()
-            ->paginate(15);
-        $unreadMessagesCount = ContactMessage::query()->where('status', 'nuevo')->count();
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('messages.index', compact('brand', 'messages', 'unreadMessagesCount'));
+        $counts = [
+            'all' => ContactMessage::query()->count(),
+            'nuevo' => ContactMessage::query()->where('status', 'nuevo')->count(),
+            'leido' => ContactMessage::query()->where('status', 'leido')->count(),
+            'respondido' => ContactMessage::query()->where('status', 'respondido')->count(),
+        ];
+
+        $unreadMessagesCount = $counts['nuevo'];
+
+        return view('messages.index', compact(
+            'brand',
+            'messages',
+            'unreadMessagesCount',
+            'activeStatus',
+            'counts'
+        ));
     }
 
     public function store(StoreContactMessageRequest $request): RedirectResponse

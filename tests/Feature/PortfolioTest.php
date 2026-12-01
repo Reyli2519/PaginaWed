@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\ContactMessage;
 use App\Models\SystemProject;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -22,6 +23,8 @@ class PortfolioTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('BitacoraWeb');
         $response->assertSee('reyliandersongonzalezdiaz@gmail.com');
+        $response->assertSee('04244969231');
+        $response->assertSee('https://wa.me/584244969231');
         $response->assertSee('Sistema de Inventario y Ventas (Ejemplo)');
         $response->assertSee('Sistemas Web a Medida');
         $response->assertDontSee('Personalizar');
@@ -35,11 +38,12 @@ class PortfolioTest extends TestCase
 
         $this->get(route('messages.index'))->assertRedirect(route('login'));
         $this->post(route('systems.store'), [])->assertRedirect(route('login'));
+        $this->put(route('systems.update', $project), [])->assertRedirect(route('login'));
         $this->delete(route('systems.destroy', $project))->assertRedirect(route('login'));
         $this->put(route('brand.update'), [])->assertRedirect(route('login'));
     }
 
-    public function test_admin_can_login_create_and_delete_system_project(): void
+    public function test_admin_can_login_create_update_and_delete_system_project(): void
     {
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->where('email', 'reyliandersongonzalezdiaz@gmail.com')->firstOrFail();
@@ -62,12 +66,23 @@ class PortfolioTest extends TestCase
         ]);
 
         $createResponse->assertRedirect();
-        $this->assertDatabaseHas('system_projects', [
-            'title' => 'Sistema Contable Pro',
-            'status' => 'En vivo',
+        $project = SystemProject::query()->where('title', 'Sistema Contable Pro')->firstOrFail();
+
+        $updateResponse = $this->put(route('systems.update', $project), [
+            'title' => 'Sistema Contable Pro v2',
+            'category_id' => $category->id,
+            'status' => 'Open Source',
+            'description' => 'Versión actualizada con reportes fiscales.',
+            'tags' => 'Laravel, PostgreSQL',
+            'demo_url' => 'https://demo2.ejemplo.com',
         ]);
 
-        $project = SystemProject::query()->where('title', 'Sistema Contable Pro')->firstOrFail();
+        $updateResponse->assertRedirect();
+        $this->assertDatabaseHas('system_projects', [
+            'id' => $project->id,
+            'title' => 'Sistema Contable Pro v2',
+            'status' => 'Open Source',
+        ]);
 
         $deleteResponse = $this->delete(route('systems.destroy', $project));
         $deleteResponse->assertRedirect();
@@ -86,24 +101,28 @@ class PortfolioTest extends TestCase
             'phone' => '04244969231',
             'github_url' => 'javascript:alert(1)',
         ]);
-        $invalidResponse->assertSessionHasErrors('github_url');
+        $invalidResponse->assertSessionHasErrorsIn('brandSettings', 'github_url');
 
         $response = $this->actingAs($admin)->put(route('brand.update'), [
             'brand_name' => 'BitacoraWeb Studio',
             'location_badge' => 'Caracas · Venezuela',
+            'hero_title' => 'Software profesional a la medida.',
+            'hero_subtitle' => 'Construimos plataformas web rápidas y seguras.',
             'email' => 'reyliandersongonzalezdiaz@gmail.com',
             'phone' => '04244969231',
             'github_url' => 'https://github.com/Reyli2519/PaginaWed',
+            'footer_note' => 'Hecho con pasión en Venezuela',
         ]);
 
         $response->assertRedirect();
         $this->assertDatabaseHas('brand_settings', [
             'brand_name' => 'BitacoraWeb Studio',
-            'email' => 'reyliandersongonzalezdiaz@gmail.com',
+            'hero_title' => 'Software profesional a la medida.',
+            'footer_note' => 'Hecho con pasión en Venezuela',
         ]);
     }
 
-    public function test_guest_can_submit_contact_message_and_admin_can_view_inbox(): void
+    public function test_guest_can_submit_contact_message_and_admin_can_filter_and_reply(): void
     {
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->firstOrFail();
@@ -115,14 +134,24 @@ class PortfolioTest extends TestCase
         ]);
 
         $response->assertRedirect();
-        $this->assertDatabaseHas('contact_messages', [
-            'sender_name' => 'Comercial Los Andes',
-            'status' => 'nuevo',
+
+        ContactMessage::query()->create([
+            'sender_name' => 'Farmacia Central',
+            'sender_contact' => '04141234567',
+            'message' => 'Quiero cotizar el sistema POS.',
+            'status' => 'respondido',
         ]);
 
-        $inboxResponse = $this->actingAs($admin)->get(route('messages.index'));
-        $inboxResponse->assertStatus(200);
-        $inboxResponse->assertSee('Comercial Los Andes');
+        $inboxAll = $this->actingAs($admin)->get(route('messages.index'));
+        $inboxAll->assertStatus(200);
+        $inboxAll->assertSee('Comercial Los Andes');
+        $inboxAll->assertSee('mailto:gerencia@losandes.com');
+        $inboxAll->assertSee('https://wa.me/584141234567');
+
+        $inboxFiltered = $this->actingAs($admin)->get(route('messages.index', ['status' => 'respondido']));
+        $inboxFiltered->assertStatus(200);
+        $inboxFiltered->assertSee('Farmacia Central');
+        $inboxFiltered->assertDontSee('Comercial Los Andes');
     }
 
     public function test_contact_honeypot_blocks_spam_bots(): void

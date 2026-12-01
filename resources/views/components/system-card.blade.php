@@ -43,13 +43,18 @@
       data-system-id="{{ $system->id }}"
       data-title="{{ $system->title }}"
       data-category="{{ $system->category?->name ?? 'Sistema' }}"
+      data-category-id="{{ $system->category_id }}"
       data-status="{{ $system->status }}"
       data-description="{{ $system->description }}"
       data-tags='@json($system->tags ?? [])'
+      data-tags-csv="{{ implode(', ', $system->tags ?? []) }}"
       data-demo-url="{{ $system->demo_url ?? '' }}"
       data-repo-url="{{ $system->repository_url ?? '' }}"
       data-cover-url="{{ $system->cover_image_url ?? '' }}"
-      data-delete-url="{{ route('systems.destroy', $system) }}"
+      @auth
+        data-update-url="{{ route('systems.update', $system) }}"
+        data-delete-url="{{ route('systems.destroy', $system) }}"
+      @endauth
       class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
     >
       Ver ficha técnica

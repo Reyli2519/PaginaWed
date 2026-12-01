@@ -6,6 +6,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class StoreSystemProjectRequest extends FormRequest
 {
+    protected $errorBag = 'addSystem';
+
     public function authorize(): bool
     {
         return true;
