@@ -15,9 +15,8 @@
   <meta property="og:title" content="@yield('og_title', $pageTitle)" />
   <meta property="og:description" content="@yield('og_description', $pageDescription)" />
   <meta property="og:url" content="{{ url()->current() }}" />
-  @hasSection('og_image')
-    <meta property="og:image" content="@yield('og_image')" />
-  @endif
+  <meta property="og:image" content="@yield('og_image', asset('images/bitacoraweb-logo.jpg'))" />
+  <link rel="icon" type="image/jpeg" href="{{ asset('images/bitacoraweb-logo.jpg') }}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="@yield('og_title', $pageTitle)" />
   <meta name="twitter:description" content="@yield('og_description', $pageDescription)" />

@@ -6,9 +6,11 @@
   <section class="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-16 sm:px-6">
     <div class="glass-card w-full rounded-2xl p-7 shadow-2xl">
       <div class="mb-6 text-center">
-        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/20">
-          {{ $brand->initials }}
-        </span>
+        <img
+          src="{{ asset('images/bitacoraweb-logo.jpg') }}"
+          alt="{{ $brand->brand_name }}"
+          class="mx-auto h-16 w-16 rounded-2xl object-cover ring-1 ring-cyan-400/30 shadow-lg shadow-cyan-500/20"
+        />
         <h1 class="mt-4 text-xl font-bold text-white">Panel de administración</h1>
         <p class="mt-1 text-xs text-slate-400">Inicia sesión para gestionar sistemas, marca y mensajes de {{ $brand->brand_name }}.</p>
       </div>

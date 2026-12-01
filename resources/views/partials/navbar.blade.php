@@ -1,9 +1,11 @@
 <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
     <a href="{{ route('portfolio.index') }}#inicio" class="flex items-center gap-2.5 text-white font-bold tracking-tight">
-      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20">
-        {{ $brand->initials }}
-      </span>
+      <img
+        src="{{ asset('images/bitacoraweb-logo.jpg') }}"
+        alt="{{ $brand->brand_name }}"
+        class="h-10 w-10 rounded-xl object-cover ring-1 ring-cyan-400/30 shadow-lg shadow-cyan-500/20"
+      />
       <span class="text-base sm:text-lg">{{ $brand->brand_name }}</span>
     </a>
 
