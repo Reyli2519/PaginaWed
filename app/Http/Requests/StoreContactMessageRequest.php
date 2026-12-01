@@ -18,6 +18,7 @@ class StoreContactMessageRequest extends FormRequest
             'sender_contact' => ['required', 'string', 'max:150'],
             'message' => ['required', 'string', 'max:3000'],
             'system_project_id' => ['nullable', 'integer', 'exists:system_projects,id'],
+            'website' => ['nullable', 'max:0'],
         ];
     }
 

@@ -22,14 +22,18 @@
     </div>
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
-      <form id="delete-system-form" method="POST" action="" onsubmit="return confirm('¿Seguro que deseas eliminar este sistema de la base de datos?');">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10">
-          <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-          Eliminar sistema
-        </button>
-      </form>
+      @auth
+        <form id="delete-system-form" method="POST" action="" onsubmit="return confirm('¿Seguro que deseas eliminar este sistema de la base de datos?');">
+          @csrf
+          @method('DELETE')
+          <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10">
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            Eliminar sistema
+          </button>
+        </form>
+      @else
+        <span></span>
+      @endauth
 
       <div class="flex items-center gap-2">
         <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50 hover:text-cyan-300">
