@@ -4,13 +4,42 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSystemProjectRequest;
 use App\Http\Requests\UpdateSystemProjectRequest;
+use App\Models\BrandSetting;
+use App\Models\ContactMessage;
 use App\Models\SystemProject;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class SystemProjectController extends Controller
 {
+    public function show(SystemProject $systemProject): View
+    {
+        if (! $systemProject->is_published && ! auth()->check()) {
+            abort(404);
+        }
+
+        $systemProject->load('category');
+        $brand = BrandSetting::current();
+        $relatedSystems = SystemProject::query()
+            ->with('category')
+            ->where('is_published', true)
+            ->where('id', '!=', $systemProject->id)
+            ->latest()
+            ->limit(3)
+            ->get();
+        $unreadMessagesCount = auth()->check()
+            ? ContactMessage::query()->where('status', 'nuevo')->count()
+            : 0;
+
+        return view('systems.show', compact(
+            'brand',
+            'systemProject',
+            'relatedSystems',
+            'unreadMessagesCount'
+        ));
+    }
     public function store(StoreSystemProjectRequest $request): RedirectResponse
     {
         $validated = $request->validated();

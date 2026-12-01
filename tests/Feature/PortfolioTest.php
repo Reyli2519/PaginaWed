@@ -170,4 +170,34 @@ class PortfolioTest extends TestCase
             'sender_name' => 'Spam Bot',
         ]);
     }
+
+    public function test_public_system_detail_page_renders_seo_and_whatsapp_cta(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $project = SystemProject::query()->firstOrFail();
+
+        $response = $this->get(route('systems.show', $project->slug));
+
+        $response->assertStatus(200);
+        $response->assertSee($project->title);
+        $response->assertSee('og:title', false);
+        $response->assertSee('SoftwareApplication', false);
+        $response->assertSee('https://wa.me/584244969231', false);
+
+        $project->update(['is_published' => false]);
+        $this->get(route('systems.show', $project->slug))->assertNotFound();
+    }
+
+    public function test_sitemap_xml_lists_home_and_published_systems(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $project = SystemProject::query()->firstOrFail();
+
+        $response = $this->get(route('sitemap'));
+
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $response->assertSee(route('portfolio.index'), false);
+        $response->assertSee(route('systems.show', $project->slug), false);
+    }
 }

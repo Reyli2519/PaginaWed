@@ -16,8 +16,39 @@
     @endauth
   </div>
 
-  <!-- Filtros -->
-  <div class="mt-7 flex flex-wrap gap-2" id="filter-bar">
+  <!-- Buscador y filtros combinables -->
+  <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative flex-1 max-w-md">
+      <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+      <input
+        id="system-search"
+        type="search"
+        placeholder="Buscar por nombre, descripción o tecnología..."
+        aria-label="Buscar sistemas"
+        class="w-full rounded-xl border border-slate-800 bg-slate-900/80 pl-10 pr-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+      />
+    </div>
+
+    <div class="flex items-center gap-2">
+      <select
+        id="status-filter"
+        aria-label="Filtrar por estado"
+        class="rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+      >
+        <option value="all">Todos los estados</option>
+        <option value="En vivo">En vivo</option>
+        <option value="Demo">Demo</option>
+        <option value="Open Source">Open Source</option>
+      </select>
+
+      <span id="visible-systems-count" class="text-xs text-slate-400 whitespace-nowrap">
+        {{ $systems->count() }} {{ $systems->count() === 1 ? 'sistema' : 'sistemas' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Filtros de categoría -->
+  <div class="mt-4 flex flex-wrap gap-2" id="filter-bar">
     <button type="button" data-filter="all" class="filter-btn rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors">
       Todos ({{ $systems->count() }})
     </button>
@@ -34,12 +65,20 @@
       <x-system-card :system="$system" />
     @empty
       <div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-slate-400">
-        No hay sistemas publicados todavía. Usa el botón <strong>Agregar sistema</strong> para subir el primero.
+        No hay sistemas publicados todavía.
       </div>
     @endforelse
   </div>
 
-  <div id="empty-filter-state" class="hidden mt-8 glass-card rounded-2xl p-8 text-center text-sm text-slate-400">
-    No hay sistemas en esta categoría todavía. Usa el botón <strong>Agregar sistema</strong> para publicar uno.
+  <div id="empty-filter-state" class="hidden mt-8 glass-card rounded-2xl p-8 text-center text-sm text-slate-400 space-y-3">
+    <p>No encontramos sistemas que coincidan con tu búsqueda o filtros.</p>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button id="reset-catalog-filters" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+        Limpiar filtros
+      </button>
+      <a href="#contacto" class="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors">
+        Solicitar sistema a medida
+      </a>
+    </div>
   </div>
 </section>

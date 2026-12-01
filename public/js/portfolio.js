@@ -60,34 +60,77 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Filtros de categorías (cliente + instantáneo)
+  // Filtros de categorías, estado y búsqueda en tiempo real
   const filterBar = document.getElementById('filter-bar');
+  const systemSearch = document.getElementById('system-search');
+  const statusFilter = document.getElementById('status-filter');
+  const visibleCountEl = document.getElementById('visible-systems-count');
+  const resetFiltersBtn = document.getElementById('reset-catalog-filters');
   const systemCards = document.querySelectorAll('[data-system-card]');
   const emptyFilterState = document.getElementById('empty-filter-state');
+
+  let activeCategorySlug = 'all';
+
+  function applyCatalogFilters() {
+    if (!systemCards.length) return;
+
+    const query = (systemSearch?.value || '').trim().toLowerCase();
+    const selectedStatus = statusFilter?.value || 'all';
+
+    let visibleCount = 0;
+    systemCards.forEach((card) => {
+      const matchesCategory = activeCategorySlug === 'all' || card.dataset.categorySlug === activeCategorySlug;
+      const matchesStatus = selectedStatus === 'all' || card.dataset.status === selectedStatus;
+      const matchesQuery = !query || (card.dataset.searchText || '').includes(query);
+      const matches = matchesCategory && matchesStatus && matchesQuery;
+
+      card.classList.toggle('system-card-hidden', !matches);
+      if (matches) visibleCount++;
+    });
+
+    if (visibleCountEl) {
+      visibleCountEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'sistema' : 'sistemas'}`;
+    }
+
+    if (emptyFilterState) {
+      emptyFilterState.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
+  function setActiveCategoryButton(slug) {
+    activeCategorySlug = slug;
+    if (!filterBar) return;
+    filterBar.querySelectorAll('.filter-btn').forEach((b) => {
+      const active = b.dataset.filter === slug;
+      b.className = active
+        ? 'filter-btn rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors'
+        : 'filter-btn rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 transition-colors';
+    });
+  }
 
   if (filterBar && systemCards.length) {
     filterBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      const filterSlug = btn.dataset.filter;
+      setActiveCategoryButton(btn.dataset.filter || 'all');
+      applyCatalogFilters();
+    });
+  }
 
-      filterBar.querySelectorAll('.filter-btn').forEach((b) => {
-        const active = b.dataset.filter === filterSlug;
-        b.className = active
-          ? 'filter-btn rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors'
-          : 'filter-btn rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 transition-colors';
-      });
+  if (systemSearch) {
+    systemSearch.addEventListener('input', applyCatalogFilters);
+  }
 
-      let visibleCount = 0;
-      systemCards.forEach((card) => {
-        const matches = filterSlug === 'all' || card.dataset.categorySlug === filterSlug;
-        card.classList.toggle('system-card-hidden', !matches);
-        if (matches) visibleCount++;
-      });
+  if (statusFilter) {
+    statusFilter.addEventListener('change', applyCatalogFilters);
+  }
 
-      if (emptyFilterState) {
-        emptyFilterState.classList.toggle('hidden', visibleCount > 0);
-      }
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      if (systemSearch) systemSearch.value = '';
+      if (statusFilter) statusFilter.value = 'all';
+      setActiveCategoryButton('all');
+      applyCatalogFilters();
     });
   }
 

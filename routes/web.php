@@ -8,6 +8,8 @@ use App\Http\Controllers\SystemProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/sistemas/{systemProject:slug}', [SystemProjectController::class, 'show'])->name('systems.show');
+Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
 
 Route::post('/contacto', [ContactMessageController::class, 'store'])
     ->middleware('throttle:5,1')

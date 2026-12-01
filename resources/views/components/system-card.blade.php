@@ -3,6 +3,8 @@
 <article
   data-system-card
   data-category-slug="{{ $system->category?->slug ?? 'general' }}"
+  data-status="{{ $system->status }}"
+  data-search-text="{{ mb_strtolower($system->title . ' ' . $system->description . ' ' . ($system->category?->name ?? '') . ' ' . implode(' ', $system->tags ?? [])) }}"
   class="glass-card flex flex-col justify-between rounded-2xl p-6 hover:border-emerald-500/40 transition-all"
 >
   <div>
@@ -24,7 +26,11 @@
       </span>
     </div>
 
-    <h3 class="mt-3 text-lg font-bold text-white leading-snug">{{ $system->title }}</h3>
+    <h3 class="mt-3 text-lg font-bold text-white leading-snug">
+      <a href="{{ route('systems.show', $system->slug) }}" class="hover:text-emerald-300 transition-colors">
+        {{ $system->title }}
+      </a>
+    </h3>
     <p class="mt-2 text-sm text-slate-400 leading-relaxed">{{ $system->description }}</p>
 
     @if (!empty($system->tags))

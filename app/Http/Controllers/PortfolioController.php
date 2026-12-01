@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Service;
 use App\Models\SystemProject;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PortfolioController extends Controller
@@ -32,5 +33,46 @@ class PortfolioController extends Controller
             'services',
             'unreadMessagesCount'
         ));
+    }
+
+    public function sitemap(): Response
+    {
+        $systems = SystemProject::query()
+            ->where('is_published', true)
+            ->latest('updated_at')
+            ->get(['slug', 'updated_at']);
+
+        $urls = [
+            [
+                'loc' => route('portfolio.index'),
+                'lastmod' => optional($systems->first()?->updated_at ?? now())->toAtomString(),
+                'priority' => '1.0',
+            ],
+        ];
+
+        foreach ($systems as $system) {
+            $urls[] = [
+                'loc' => route('systems.show', $system->slug),
+                'lastmod' => optional($system->updated_at)->toAtomString(),
+                'priority' => '0.8',
+            ];
+        }
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        foreach ($urls as $url) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . e($url['loc']) . "</loc>\n";
+            if (! empty($url['lastmod'])) {
+                $xml .= '    <lastmod>' . e($url['lastmod']) . "</lastmod>\n";
+            }
+            $xml .= '    <priority>' . e($url['priority']) . "</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 }
