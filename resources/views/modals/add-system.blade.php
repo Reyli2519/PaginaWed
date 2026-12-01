@@ -1,12 +1,29 @@
-<div id="add-system-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto">
+<div
+  id="add-system-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="add-system-modal-title"
+  data-open-on-load="{{ $errors->addSystem->any() ? '1' : '0' }}"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto"
+>
   <form action="{{ route('systems.store') }}" method="POST" enctype="multipart/form-data" class="glass-card w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl my-auto">
     @csrf
     <div class="flex items-center justify-between">
-      <h3 class="text-lg font-bold text-white">Publicar nuevo sistema</h3>
+      <h3 id="add-system-modal-title" class="text-lg font-bold text-white">Publicar nuevo sistema</h3>
       <button data-close-add-modal type="button" aria-label="Cerrar" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
     </div>
+
+    @if ($errors->addSystem->any())
+      <div class="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+        <ul class="list-disc pl-4 space-y-0.5">
+          @foreach ($errors->addSystem->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
 
     <div>
       <label for="new-sys-title" class="block text-xs font-medium text-slate-300 mb-1">Nombre del sistema</label>

@@ -6,6 +6,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateBrandSettingRequest extends FormRequest
 {
+    protected $errorBag = 'brandSettings';
+
     public function authorize(): bool
     {
         return true;

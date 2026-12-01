@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('sistemas')->name('systems.')->group(function () {
         Route::post('/', [SystemProjectController::class, 'store'])->name('store');
+        Route::put('/{systemProject}', [SystemProjectController::class, 'update'])->name('update');
         Route::delete('/{systemProject}', [SystemProjectController::class, 'destroy'])->name('destroy');
     });
 

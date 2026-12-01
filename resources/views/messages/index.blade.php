@@ -16,7 +16,28 @@
       </a>
     </div>
 
-    <div class="mt-8 space-y-4">
+    <!-- Filtros por estado -->
+    <div class="mt-6 flex flex-wrap gap-2">
+      @php
+        $tabs = [
+          null => ['label' => 'Todos', 'count' => $counts['all'] ?? 0],
+          'nuevo' => ['label' => 'Nuevos', 'count' => $counts['nuevo'] ?? 0],
+          'leido' => ['label' => 'Leídos', 'count' => $counts['leido'] ?? 0],
+          'respondido' => ['label' => 'Respondidos', 'count' => $counts['respondido'] ?? 0],
+        ];
+      @endphp
+      @foreach ($tabs as $statusKey => $tab)
+        @php $isActive = $activeStatus === $statusKey; @endphp
+        <a
+          href="{{ $statusKey ? route('messages.index', ['status' => $statusKey]) : route('messages.index') }}"
+          class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors {{ $isActive ? 'bg-emerald-500 text-slate-950' : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700' }}"
+        >
+          {{ $tab['label'] }} ({{ $tab['count'] }})
+        </a>
+      @endforeach
+    </div>
+
+    <div class="mt-6 space-y-4">
       @forelse ($messages as $msg)
         <article class="glass-card rounded-2xl p-6">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -24,7 +45,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <h2 class="text-base font-bold text-white">{{ $msg->sender_name }}</h2>
                 <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold {{ $msg->status === 'nuevo' ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : ($msg->status === 'respondido' ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300' : 'border-slate-700 bg-slate-800 text-slate-300') }}">
-                  {{ ucfirst($msg->status) }}
+                  {{ $msg->status === 'leido' ? 'Leído' : ucfirst($msg->status) }}
                 </span>
                 @if ($msg->systemProject)
                   <span class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-cyan-300">
@@ -37,7 +58,18 @@
               </p>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              @if ($msg->reply_url)
+                <a
+                  href="{{ $msg->reply_url }}"
+                  @if ($msg->reply_type === 'whatsapp') target="_blank" rel="noopener noreferrer" @endif
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                >
+                  <i data-lucide="{{ $msg->reply_type === 'whatsapp' ? 'message-circle' : 'mail' }}" class="h-3.5 w-3.5"></i>
+                  {{ $msg->reply_type === 'whatsapp' ? 'WhatsApp' : 'Responder' }}
+                </a>
+              @endif
+
               <form action="{{ route('messages.status', $msg) }}" method="POST" class="inline-flex items-center gap-1.5">
                 @csrf
                 @method('PATCH')
@@ -62,7 +94,11 @@
         </article>
       @empty
         <div class="glass-card rounded-2xl p-10 text-center text-sm text-slate-400">
-          Todavía no hay mensajes recibidos. Cuando un cliente llene el formulario de contacto, aparecerá aquí.
+          @if ($activeStatus)
+            No hay mensajes con el estado seleccionado.
+          @else
+            Todavía no hay mensajes recibidos. Cuando un cliente llene el formulario de contacto, aparecerá aquí.
+          @endif
         </div>
       @endforelse
     </div>

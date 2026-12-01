@@ -11,6 +11,7 @@
   @include('modals.system-detail')
   @auth
     @include('modals.add-system')
+    @include('modals.edit-system')
     @include('modals.brand-settings')
   @endauth
 @endpush
