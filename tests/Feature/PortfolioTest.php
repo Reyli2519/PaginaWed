@@ -83,7 +83,7 @@ class PortfolioTest extends TestCase
             'brand_name' => 'BitacoraWeb',
             'location_badge' => 'Caracas · Venezuela',
             'email' => 'reyliandersongonzalezdiaz@gmail.com',
-            'phone' => '0424496923',
+            'phone' => '04244969231',
             'github_url' => 'javascript:alert(1)',
         ]);
         $invalidResponse->assertSessionHasErrors('github_url');
@@ -92,7 +92,7 @@ class PortfolioTest extends TestCase
             'brand_name' => 'BitacoraWeb Studio',
             'location_badge' => 'Caracas · Venezuela',
             'email' => 'reyliandersongonzalezdiaz@gmail.com',
-            'phone' => '0424496923',
+            'phone' => '04244969231',
             'github_url' => 'https://github.com/Reyli2519/PaginaWed',
         ]);
 

@@ -25,7 +25,7 @@ class BrandSetting extends Model
             'hero_title' => 'Soluciones digitales y sistemas a la medida para hacer crecer tu negocio.',
             'hero_subtitle' => 'Espacio oficial para explorar demos funcionales, aplicaciones web y herramientas de gestión desarrolladas con código limpio y enfoque práctico.',
             'email' => 'reyliandersongonzalezdiaz@gmail.com',
-            'phone' => '0424496923',
+            'phone' => '04244969231',
             'github_url' => 'https://github.com/Reyli2519/PaginaWed',
             'footer_note' => 'Hecho en Venezuela',
         ]);
