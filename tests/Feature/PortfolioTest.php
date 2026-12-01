@@ -129,15 +129,26 @@ class PortfolioTest extends TestCase
 
         $response = $this->post(route('contact.store'), [
             'sender_name' => 'Comercial Los Andes',
-            'sender_contact' => 'gerencia@losandes.com',
+            'sender_email' => 'gerencia@losandes.com',
+            'country_code' => '+58',
+            'sender_phone' => '04244969231',
             'message' => 'Necesitamos un sistema de inventario y facturación.',
         ]);
 
         $response->assertRedirect();
+        $this->assertDatabaseHas('contact_messages', [
+            'sender_name' => 'Comercial Los Andes',
+            'sender_email' => 'gerencia@losandes.com',
+            'country_code' => '+58',
+            'sender_phone' => '4244969231',
+        ]);
 
         ContactMessage::query()->create([
             'sender_name' => 'Farmacia Central',
-            'sender_contact' => '04141234567',
+            'sender_email' => 'info@farmaciacentral.com',
+            'country_code' => '+58',
+            'sender_phone' => '4141234567',
+            'sender_contact' => 'info@farmaciacentral.com · +58 4141234567',
             'message' => 'Quiero cotizar el sistema POS.',
             'status' => 'respondido',
         ]);
@@ -146,6 +157,7 @@ class PortfolioTest extends TestCase
         $inboxAll->assertStatus(200);
         $inboxAll->assertSee('Comercial Los Andes');
         $inboxAll->assertSee('mailto:gerencia@losandes.com');
+        $inboxAll->assertSee('https://wa.me/584244969231');
         $inboxAll->assertSee('https://wa.me/584141234567');
 
         $inboxFiltered = $this->actingAs($admin)->get(route('messages.index', ['status' => 'respondido']));
@@ -154,14 +166,41 @@ class PortfolioTest extends TestCase
         $inboxFiltered->assertDontSee('Comercial Los Andes');
     }
 
+    public function test_contact_form_validates_email_country_code_and_phone(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $response = $this->post(route('contact.store'), [
+            'sender_name' => 'A',
+            'sender_email' => 'correo-invalido',
+            'country_code' => '+58',
+            'sender_phone' => '12345',
+            'message' => 'Corto',
+        ]);
+
+        $response->assertSessionHasErrors(['sender_name', 'sender_email', 'sender_phone', 'message']);
+
+        $badVePhone = $this->post(route('contact.store'), [
+            'sender_name' => 'Carlos Perez',
+            'sender_email' => 'carlos@ejemplo.com',
+            'country_code' => '+58',
+            'sender_phone' => '9991234567',
+            'message' => 'Necesito un sistema de gestión para mi negocio.',
+        ]);
+
+        $badVePhone->assertSessionHasErrors('sender_phone');
+    }
+
     public function test_contact_honeypot_blocks_spam_bots(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $response = $this->post(route('contact.store'), [
             'sender_name' => 'Spam Bot',
-            'sender_contact' => 'bot@spam.example',
-            'message' => 'Buy cheap links!',
+            'sender_email' => 'bot@spam.example',
+            'country_code' => '+1',
+            'sender_phone' => '3055551234',
+            'message' => 'Buy cheap links for your website right now!',
             'website' => 'https://spam.example',
         ]);
 

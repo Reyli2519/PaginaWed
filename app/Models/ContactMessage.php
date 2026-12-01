@@ -10,6 +10,9 @@ class ContactMessage extends Model
     protected $fillable = [
         'system_project_id',
         'sender_name',
+        'sender_email',
+        'country_code',
+        'sender_phone',
         'sender_contact',
         'message',
         'status',
@@ -20,48 +23,83 @@ class ContactMessage extends Model
         return $this->belongsTo(SystemProject::class);
     }
 
-    public function getReplyTypeAttribute(): ?string
+    public function getResolvedEmailAttribute(): ?string
     {
-        $contact = trim((string) $this->sender_contact);
-
-        if (filter_var($contact, FILTER_VALIDATE_EMAIL)) {
-            return 'email';
+        if ($this->sender_email && filter_var($this->sender_email, FILTER_VALIDATE_EMAIL)) {
+            return $this->sender_email;
         }
 
-        $digits = preg_replace('/\D+/', '', $contact);
-        if (strlen((string) $digits) >= 10) {
-            return 'whatsapp';
+        $legacy = trim((string) $this->sender_contact);
+        if (filter_var($legacy, FILTER_VALIDATE_EMAIL)) {
+            return $legacy;
         }
 
         return null;
     }
 
-    public function getReplyUrlAttribute(): ?string
+    public function getFormattedPhoneAttribute(): ?string
     {
-        $contact = trim((string) $this->sender_contact);
-        $projectTitle = $this->systemProject?->title;
+        if ($this->sender_phone) {
+            $code = trim((string) $this->country_code);
 
-        if ($this->reply_type === 'email') {
-            $subject = $projectTitle
-                ? "Respuesta sobre {$projectTitle} · BitacoraWeb"
-                : 'Respuesta a tu consulta · BitacoraWeb';
-
-            return 'mailto:' . $contact . '?subject=' . rawurlencode($subject);
+            return $code ? "{$code} {$this->sender_phone}" : $this->sender_phone;
         }
 
-        if ($this->reply_type === 'whatsapp') {
-            $digits = preg_replace('/\D+/', '', $contact);
-            if (str_starts_with((string) $digits, '0')) {
-                $digits = '58' . substr((string) $digits, 1);
+        $legacy = trim((string) $this->sender_contact);
+        if (! filter_var($legacy, FILTER_VALIDATE_EMAIL)) {
+            $digits = preg_replace('/\D+/', '', $legacy);
+            if (strlen((string) $digits) >= 7) {
+                return $legacy;
             }
-
-            $text = $projectTitle
-                ? "Hola {$this->sender_name}, te escribo desde BitacoraWeb en respuesta a tu consulta sobre {$projectTitle}."
-                : "Hola {$this->sender_name}, te escribo desde BitacoraWeb en respuesta a tu mensaje.";
-
-            return 'https://wa.me/' . $digits . '?text=' . rawurlencode($text);
         }
 
         return null;
+    }
+
+    public function getEmailReplyUrlAttribute(): ?string
+    {
+        $email = $this->resolved_email;
+        if (! $email) {
+            return null;
+        }
+
+        $projectTitle = $this->systemProject?->title;
+        $subject = $projectTitle
+            ? "Respuesta sobre {$projectTitle} · BitacoraWeb"
+            : 'Respuesta a tu consulta · BitacoraWeb';
+
+        return 'mailto:' . $email . '?subject=' . rawurlencode($subject);
+    }
+
+    public function getWhatsappReplyUrlAttribute(): ?string
+    {
+        $digits = null;
+
+        if ($this->sender_phone) {
+            $codeDigits = preg_replace('/\D+/', '', (string) $this->country_code);
+            $phoneDigits = ltrim((string) preg_replace('/\D+/', '', (string) $this->sender_phone), '0');
+            $digits = $codeDigits . $phoneDigits;
+        } else {
+            $legacy = trim((string) $this->sender_contact);
+            if (! filter_var($legacy, FILTER_VALIDATE_EMAIL)) {
+                $rawDigits = preg_replace('/\D+/', '', $legacy);
+                if (strlen((string) $rawDigits) >= 10) {
+                    $digits = str_starts_with((string) $rawDigits, '0')
+                        ? '58' . substr((string) $rawDigits, 1)
+                        : $rawDigits;
+                }
+            }
+        }
+
+        if (! $digits || strlen($digits) < 9) {
+            return null;
+        }
+
+        $projectTitle = $this->systemProject?->title;
+        $text = $projectTitle
+            ? "Hola {$this->sender_name}, te escribo desde BitacoraWeb en respuesta a tu consulta sobre {$projectTitle}."
+            : "Hola {$this->sender_name}, te escribo desde BitacoraWeb en respuesta a tu mensaje.";
+
+        return 'https://wa.me/' . $digits . '?text=' . rawurlencode($text);
     }
 }

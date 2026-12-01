@@ -48,7 +48,17 @@ class ContactMessageController extends Controller
 
     public function store(StoreContactMessageRequest $request): RedirectResponse
     {
-        ContactMessage::query()->create($request->validated());
+        $validated = $request->validated();
+
+        ContactMessage::query()->create([
+            'sender_name' => $validated['sender_name'],
+            'sender_email' => $validated['sender_email'],
+            'country_code' => $validated['country_code'],
+            'sender_phone' => $validated['sender_phone'],
+            'sender_contact' => "{$validated['sender_email']} · {$validated['country_code']} {$validated['sender_phone']}",
+            'message' => $validated['message'],
+            'system_project_id' => $validated['system_project_id'] ?? null,
+        ]);
 
         return redirect()
             ->route('portfolio.index')

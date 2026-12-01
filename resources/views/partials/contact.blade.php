@@ -72,8 +72,8 @@
       </div>
     </div>
 
-    <!-- Formulario de contacto persistente en BD -->
-    <form action="{{ route('contact.store') }}" method="POST" class="glass-card rounded-2xl p-6 space-y-4">
+    <!-- Formulario de contacto persistente en BD (sin validaciones nativas HTML) -->
+    <form id="contact-form" action="{{ route('contact.store') }}" method="POST" novalidate class="glass-card rounded-2xl p-6 space-y-4">
       @csrf
       <div class="hidden" aria-hidden="true">
         <label for="website">Sitio web</label>
@@ -83,12 +83,64 @@
 
       <div>
         <label for="sender_name" class="block text-xs font-medium text-slate-300 mb-1.5">Tu nombre o empresa</label>
-        <input id="sender_name" name="sender_name" type="text" required value="{{ old('sender_name') }}" placeholder="Ej. Comercial Los Andes C.A." class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+        <input
+          id="sender_name"
+          name="sender_name"
+          type="text"
+          autocomplete="name"
+          value="{{ old('sender_name') }}"
+          placeholder="Ej. Comercial Los Andes C.A."
+          class="w-full rounded-xl border {{ $errors->has('sender_name') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition-colors"
+        />
+        <p data-error-for="sender_name" class="mt-1 text-xs text-rose-400 {{ $errors->has('sender_name') ? '' : 'hidden' }}">
+          {{ $errors->first('sender_name') }}
+        </p>
       </div>
 
       <div>
-        <label for="sender_contact" class="block text-xs font-medium text-slate-300 mb-1.5">Tu correo o WhatsApp</label>
-        <input id="sender_contact" name="sender_contact" type="text" required value="{{ old('sender_contact') }}" placeholder="nombre@empresa.com o +58 412..." class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+        <label for="sender_email" class="block text-xs font-medium text-slate-300 mb-1.5">Correo electrónico</label>
+        <input
+          id="sender_email"
+          name="sender_email"
+          type="text"
+          inputmode="email"
+          autocomplete="email"
+          value="{{ old('sender_email') }}"
+          placeholder="nombre@empresa.com"
+          class="w-full rounded-xl border {{ $errors->has('sender_email') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition-colors"
+        />
+        <p data-error-for="sender_email" class="mt-1 text-xs text-rose-400 {{ $errors->has('sender_email') ? '' : 'hidden' }}">
+          {{ $errors->first('sender_email') }}
+        </p>
+      </div>
+
+      <div>
+        <label for="sender_phone" class="block text-xs font-medium text-slate-300 mb-1.5">Número de WhatsApp / Teléfono</label>
+        <div class="flex rounded-xl border {{ $errors->has('sender_phone') || $errors->has('country_code') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 focus-within:border-emerald-500 transition-colors overflow-hidden" data-phone-group>
+          <select
+            id="country_code"
+            name="country_code"
+            aria-label="Código de país"
+            class="shrink-0 border-r border-slate-700/80 bg-slate-950/90 px-2.5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer"
+          >
+            @foreach (\App\Http\Requests\StoreContactMessageRequest::COUNTRY_CODES as $code => $label)
+              <option value="{{ $code }}" @selected(old('country_code', '+58') === $code)>{{ $label }}</option>
+            @endforeach
+          </select>
+          <input
+            id="sender_phone"
+            name="sender_phone"
+            type="text"
+            inputmode="tel"
+            autocomplete="tel-national"
+            value="{{ old('sender_phone') }}"
+            placeholder="424 496 9231"
+            class="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+          />
+        </div>
+        <p data-error-for="sender_phone" class="mt-1 text-xs text-rose-400 {{ $errors->has('sender_phone') || $errors->has('country_code') ? '' : 'hidden' }}">
+          {{ $errors->first('sender_phone') ?: $errors->first('country_code') }}
+        </p>
       </div>
 
       @if ($systems->isNotEmpty())
@@ -105,8 +157,20 @@
       @endif
 
       <div>
-        <label for="message" class="block text-xs font-medium text-slate-300 mb-1.5">¿Qué sistema necesitas?</label>
-        <textarea id="message" name="message" rows="4" required placeholder="Cuéntame brevemente qué proceso quieres automatizar o qué sistema viste en mi portafolio..." class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none">{{ old('message') }}</textarea>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="message" class="block text-xs font-medium text-slate-300">¿Qué sistema necesitas?</label>
+          <span id="message-char-count" class="text-[11px] text-slate-500">0 / 3000</span>
+        </div>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Cuéntame brevemente qué proceso quieres automatizar o qué sistema viste en mi portafolio..."
+          class="w-full rounded-xl border {{ $errors->has('message') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none transition-colors"
+        >{{ old('message') }}</textarea>
+        <p data-error-for="message" class="mt-1 text-xs text-rose-400 {{ $errors->has('message') ? '' : 'hidden' }}">
+          {{ $errors->first('message') }}
+        </p>
       </div>
 
       <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition-colors">

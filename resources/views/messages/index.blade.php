@@ -53,20 +53,40 @@
                   </span>
                 @endif
               </div>
-              <p class="mt-1 text-xs text-slate-400">
-                Contacto: <span class="text-slate-200">{{ $msg->sender_contact }}</span> · {{ $msg->created_at->diffForHumans() }}
-              </p>
+              <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                @if ($msg->resolved_email)
+                  <span>Correo: <span class="text-slate-200">{{ $msg->resolved_email }}</span></span>
+                @endif
+                @if ($msg->formatted_phone)
+                  <span>Teléfono: <span class="text-slate-200">{{ $msg->formatted_phone }}</span></span>
+                @endif
+                @if (! $msg->resolved_email && ! $msg->formatted_phone && $msg->sender_contact)
+                  <span>Contacto: <span class="text-slate-200">{{ $msg->sender_contact }}</span></span>
+                @endif
+                <span>· {{ $msg->created_at->diffForHumans() }}</span>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              @if ($msg->reply_url)
+              @if ($msg->whatsapp_reply_url)
                 <a
-                  href="{{ $msg->reply_url }}"
-                  @if ($msg->reply_type === 'whatsapp') target="_blank" rel="noopener noreferrer" @endif
+                  href="{{ $msg->whatsapp_reply_url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
                 >
-                  <i data-lucide="{{ $msg->reply_type === 'whatsapp' ? 'message-circle' : 'mail' }}" class="h-3.5 w-3.5"></i>
-                  {{ $msg->reply_type === 'whatsapp' ? 'WhatsApp' : 'Responder' }}
+                  <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                  WhatsApp
+                </a>
+              @endif
+
+              @if ($msg->email_reply_url)
+                <a
+                  href="{{ $msg->email_reply_url }}"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+                >
+                  <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+                  Correo
                 </a>
               @endif
 

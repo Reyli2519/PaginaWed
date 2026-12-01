@@ -352,6 +352,183 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Validación personalizada del formulario de contacto (sin tooltips HTML nativos)
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const nameInput = document.getElementById('sender_name');
+    const emailInput = document.getElementById('sender_email');
+    const countrySelect = document.getElementById('country_code');
+    const phoneInput = document.getElementById('sender_phone');
+    const phoneGroup = contactForm.querySelector('[data-phone-group]');
+    const messageInput = document.getElementById('message');
+    const charCountEl = document.getElementById('message-char-count');
+
+    function setFieldError(fieldName, errorMessage) {
+      const errorEl = contactForm.querySelector(`[data-error-for="${fieldName}"]`);
+      const targetEl = fieldName === 'sender_phone'
+        ? phoneGroup
+        : contactForm.querySelector(`[name="${fieldName}"]`);
+
+      if (errorEl) {
+        errorEl.textContent = errorMessage || '';
+        errorEl.classList.toggle('hidden', !errorMessage);
+      }
+
+      if (targetEl) {
+        targetEl.classList.toggle('border-rose-500/70', Boolean(errorMessage));
+        targetEl.classList.toggle('border-slate-700', !errorMessage);
+      }
+    }
+
+    function validateName() {
+      const val = (nameInput?.value || '').trim();
+      if (!val) {
+        setFieldError('sender_name', 'Por favor indica tu nombre o empresa.');
+        return false;
+      }
+      if (val.length < 2) {
+        setFieldError('sender_name', 'El nombre debe tener al menos 2 caracteres.');
+        return false;
+      }
+      if (!/^[\p{L}\p{N}\s.\-&',]+$/u.test(val)) {
+        setFieldError('sender_name', 'El nombre contiene caracteres no permitidos.');
+        return false;
+      }
+      setFieldError('sender_name', '');
+      return true;
+    }
+
+    function validateEmail() {
+      const val = (emailInput?.value || '').trim();
+      if (!val) {
+        setFieldError('sender_email', 'Por favor ingresa tu correo electrónico.');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        setFieldError('sender_email', 'Ingresa un correo electrónico válido (ej. nombre@empresa.com).');
+        return false;
+      }
+      setFieldError('sender_email', '');
+      return true;
+    }
+
+    function validatePhone() {
+      const code = countrySelect?.value || '+58';
+      let digits = (phoneInput?.value || '').replace(/\D+/g, '');
+
+      if (!digits) {
+        setFieldError('sender_phone', 'Por favor ingresa tu número de WhatsApp o teléfono.');
+        return false;
+      }
+
+      if (code === '+58') {
+        if (digits.startsWith('0')) digits = digits.slice(1);
+        if (!/^(412|414|416|424|426|2\d{2})\d{7}$/.test(digits)) {
+          setFieldError(
+            'sender_phone',
+            'Para Venezuela (+58), ingresa un número válido de 10 dígitos sin el 0 (ej. 4244969231) o 11 dígitos con 0.'
+          );
+          return false;
+        }
+      } else if (!/^\d{7,15}$/.test(digits)) {
+        setFieldError('sender_phone', 'El teléfono debe contener solo números (entre 7 y 15 dígitos).');
+        return false;
+      }
+
+      setFieldError('sender_phone', '');
+      return true;
+    }
+
+    function validateMessage() {
+      const val = (messageInput?.value || '').trim();
+      if (!val) {
+        setFieldError('message', 'Cuéntanos brevemente qué sistema necesitas.');
+        return false;
+      }
+      if (val.length < 10) {
+        setFieldError('message', 'Escribe al menos 10 caracteres para entender mejor tu proyecto.');
+        return false;
+      }
+      if (val.length > 3000) {
+        setFieldError('message', 'El mensaje no puede superar los 3000 caracteres.');
+        return false;
+      }
+      setFieldError('message', '');
+      return true;
+    }
+
+    function updateCharCount() {
+      if (charCountEl && messageInput) {
+        charCountEl.textContent = `${messageInput.value.length} / 3000`;
+      }
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        // Permitir solo dígitos, espacios y guiones
+        phoneInput.value = phoneInput.value.replace(/[^\d\s-]/g, '');
+        if (!contactForm.querySelector('[data-error-for="sender_phone"]')?.classList.contains('hidden')) {
+          validatePhone();
+        }
+      });
+      phoneInput.addEventListener('blur', validatePhone);
+    }
+
+    if (countrySelect) {
+      countrySelect.addEventListener('change', () => {
+        if (phoneInput && phoneInput.value.trim()) validatePhone();
+      });
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener('blur', validateName);
+      nameInput.addEventListener('input', () => {
+        if (!contactForm.querySelector('[data-error-for="sender_name"]')?.classList.contains('hidden')) {
+          validateName();
+        }
+      });
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener('blur', validateEmail);
+      emailInput.addEventListener('input', () => {
+        if (!contactForm.querySelector('[data-error-for="sender_email"]')?.classList.contains('hidden')) {
+          validateEmail();
+        }
+      });
+    }
+
+    if (messageInput) {
+      updateCharCount();
+      messageInput.addEventListener('input', () => {
+        updateCharCount();
+        if (!contactForm.querySelector('[data-error-for="message"]')?.classList.contains('hidden')) {
+          validateMessage();
+        }
+      });
+      messageInput.addEventListener('blur', validateMessage);
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      const okName = validateName();
+      const okEmail = validateEmail();
+      const okPhone = validatePhone();
+      const okMessage = validateMessage();
+
+      if (!okName || !okEmail || !okPhone || !okMessage) {
+        e.preventDefault();
+        const firstInvalid = !okName
+          ? nameInput
+          : !okEmail
+            ? emailInput
+            : !okPhone
+              ? phoneInput
+              : messageInput;
+        firstInvalid?.focus();
+      }
+    });
+  }
+
   // Inicializar iconos Lucide
   if (window.lucide) {
     lucide.createIcons();
