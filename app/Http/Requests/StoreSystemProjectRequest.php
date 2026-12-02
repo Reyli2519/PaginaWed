@@ -21,8 +21,8 @@ class StoreSystemProjectRequest extends FormRequest
             'status' => ['required', 'string', 'in:En vivo,Demo,Open Source'],
             'description' => ['required', 'string', 'max:2000'],
             'tags' => ['nullable', 'string', 'max:500'],
-            'demo_url' => ['nullable', 'url', 'max:255'],
-            'repository_url' => ['nullable', 'url', 'max:255'],
+            'demo_url' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/)/i'],
+            'repository_url' => ['nullable', 'url:http,https', 'max:255'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
         ];
     }
