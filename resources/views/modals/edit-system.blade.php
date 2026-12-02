@@ -65,7 +65,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
         <label for="edit-sys-url" class="block text-xs font-medium text-slate-300 mb-1">Enlace a la demo (opcional)</label>
-        <input id="edit-sys-url" name="demo_url" type="url" value="{{ old('demo_url') }}" placeholder="https://tu-sistema.com" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        <input id="edit-sys-url" name="demo_url" type="text" value="{{ old('demo_url') }}" placeholder="https://tu-sistema.com o /demos/..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
       </div>
       <div>
         <label for="edit-sys-repo" class="block text-xs font-medium text-slate-300 mb-1">Enlace a GitHub (opcional)</label>

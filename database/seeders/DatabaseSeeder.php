@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ServiceSeeder::class,
             SystemProjectSeeder::class,
+            PosDemoSeeder::class,
         ]);
     }
 }

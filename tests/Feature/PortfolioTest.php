@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\ContactMessage;
+use App\Models\PosProduct;
 use App\Models\SystemProject;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -25,7 +26,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('reyliandersongonzalezdiaz@gmail.com');
         $response->assertSee('04244969231');
         $response->assertSee('https://wa.me/584244969231');
-        $response->assertSee('Sistema de Inventario y Ventas (Ejemplo)');
+        $response->assertSee('BitacoraPOS · Inventario y Ventas Multimoneda');
+        $response->assertDontSee('(Ejemplo)');
         $response->assertSee('Sistemas Web a Medida');
         $response->assertDontSee('Personalizar');
         $response->assertDontSee('Publicar nuevo sistema');
@@ -238,5 +240,33 @@ class PortfolioTest extends TestCase
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $response->assertSee(route('portfolio.index'), false);
         $response->assertSee(route('systems.show', $project->slug), false);
+    }
+
+    public function test_pos_demo_renders_and_processes_sale_with_stock_deduction(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get(route('demos.pos.index'))
+            ->assertStatus(200)
+            ->assertSee('BitacoraPOS · Inventario y Ventas Multimoneda');
+
+        $product = PosProduct::query()->where('sku', 'TEC-001')->firstOrFail();
+        $initialStock = $product->stock;
+
+        $saleResponse = $this->post(route('demos.pos.sales.store'), [
+            'customer_name' => 'Cliente Prueba',
+            'payment_method' => 'Pago Móvil Bs',
+            'exchange_rate' => 60.00,
+            'cart_json' => json_encode([['id' => $product->id, 'qty' => 2]]),
+        ]);
+
+        $saleResponse->assertRedirect(route('demos.pos.index'));
+        $this->assertEquals($initialStock - 2, $product->fresh()->stock);
+        $this->assertDatabaseHas('pos_sales', [
+            'customer_name' => 'Cliente Prueba',
+            'payment_method' => 'Pago Móvil Bs',
+            'total_usd' => 29.00,
+            'total_bs' => 1740.00,
+        ]);
     }
 }
