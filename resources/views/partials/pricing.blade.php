@@ -24,7 +24,7 @@
       [
         'name' => 'Menú Digital QR',
         'tag' => 'Restaurantes y cafés',
-        'price_usd' => 60,
+        'price_usd' => 50,
         'featured' => false,
         'desc' => 'Carta interactiva escaneable con código QR para recibir pedidos directo en tu WhatsApp.',
         'features' => [
@@ -34,12 +34,12 @@
           'Código QR listo para imprimir en mesas',
         ],
         'cta' => 'Quiero mi Menú QR',
-        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Menú Digital QR (desde $60). ¿Podemos conversar?',
+        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Menú Digital QR (desde $50). ¿Podemos conversar?',
       ],
       [
         'name' => 'Catálogo Virtual',
         'tag' => 'Tiendas y emprendedores',
-        'price_usd' => 120,
+        'price_usd' => 70,
         'featured' => false,
         'desc' => 'Vitrina online moderna para mostrar tus productos, tallas/colores y cerrar ventas rápido.',
         'features' => [
@@ -49,12 +49,12 @@
           'Conversión automática a tasa BCV',
         ],
         'cta' => 'Quiero mi Catálogo',
-        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Catálogo Virtual (desde $120). ¿Podemos conversar?',
+        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Catálogo Virtual (desde $70). ¿Podemos conversar?',
       ],
       [
         'name' => 'Web Corporativa PyME',
         'tag' => 'Más popular',
-        'price_usd' => 180,
+        'price_usd' => 120,
         'featured' => true,
         'desc' => 'Sitio web profesional para empresas pequeñas, consultorios y marcas que buscan destacar.',
         'features' => [
@@ -64,7 +64,7 @@
           'SEO básico y vista previa para redes sociales',
         ],
         'cta' => 'Solicitar Web PyME',
-        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Web Corporativa PyME (desde $180). ¿Podemos conversar?',
+        'wa_text' => 'Hola BitacoraWeb, me interesa el plan Web Corporativa PyME (desde $120). ¿Podemos conversar?',
       ],
       [
         'name' => 'Sistema a la Medida',
