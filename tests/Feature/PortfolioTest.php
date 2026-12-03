@@ -19,6 +19,15 @@ class PortfolioTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Http::fake([
+            've.dolarapi.com/*' => Http::response(['promedio' => 932.09], 200),
+        ]);
+    }
+
     public function test_portfolio_home_page_renders_seeded_brand_and_hides_admin_controls_for_guests(): void
     {
         $this->seed(DatabaseSeeder::class);

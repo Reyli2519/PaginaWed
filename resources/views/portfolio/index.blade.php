@@ -4,6 +4,8 @@
   @include('partials.hero')
   @include('partials.systems-catalog')
   @include('partials.services')
+  @include('partials.pricing')
+  @include('partials.process-faq')
   @include('partials.contact')
 @endsection
 

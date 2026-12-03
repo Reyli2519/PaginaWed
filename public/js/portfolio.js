@@ -529,6 +529,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Selector de moneda USD / Bs (BCV) en la sección de Planes
+  const pricingToggle = document.getElementById('pricing-currency-toggle');
+  if (pricingToggle) {
+    pricingToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pricing-curr-btn');
+      if (!btn) return;
+      const currency = btn.dataset.currency || 'USD';
+
+      pricingToggle.querySelectorAll('.pricing-curr-btn').forEach((b) => {
+        const active = b.dataset.currency === currency;
+        b.className = active
+          ? 'pricing-curr-btn rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition-colors'
+          : 'pricing-curr-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors';
+      });
+
+      document.querySelectorAll('[data-plan-price]').forEach((el) => {
+        if (currency === 'VES') {
+          el.textContent = `Bs. ${el.dataset.bs}`;
+        } else {
+          el.innerHTML = `$${el.dataset.usd} <span class="text-xs font-medium text-slate-400">USD</span>`;
+        }
+      });
+    });
+  }
+
   // Inicializar iconos Lucide
   if (window.lucide) {
     lucide.createIcons();

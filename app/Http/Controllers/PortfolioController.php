@@ -7,11 +7,16 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Service;
 use App\Models\SystemProject;
+use App\Services\BcvRateService;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
+    public function __construct(private readonly BcvRateService $bcvRateService)
+    {
+    }
+
     public function index(): View
     {
         $brand = BrandSetting::current();
@@ -22,6 +27,8 @@ class PortfolioController extends Controller
             ->latest()
             ->get();
         $services = Service::query()->orderBy('sort_order')->get();
+        $bcvInfo = $this->bcvRateService->getOfficialRate();
+        $exchangeRate = (float) ($bcvInfo['rate'] ?? BcvRateService::FALLBACK_RATE);
         $unreadMessagesCount = auth()->check()
             ? ContactMessage::query()->where('status', 'nuevo')->count()
             : 0;
@@ -31,6 +38,8 @@ class PortfolioController extends Controller
             'categories',
             'systems',
             'services',
+            'bcvInfo',
+            'exchangeRate',
             'unreadMessagesCount'
         ));
     }

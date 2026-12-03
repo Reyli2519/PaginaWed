@@ -13,6 +13,7 @@
       <a href="{{ route('portfolio.index') }}#inicio" class="hover:text-emerald-400 transition-colors">Inicio</a>
       <a href="{{ route('portfolio.index') }}#sistemas" class="hover:text-emerald-400 transition-colors">Sistemas</a>
       <a href="{{ route('portfolio.index') }}#servicios" class="hover:text-emerald-400 transition-colors">Servicios</a>
+      <a href="{{ route('portfolio.index') }}#planes" class="hover:text-emerald-400 transition-colors">Planes</a>
       <a href="{{ route('portfolio.index') }}#contacto" class="hover:text-emerald-400 transition-colors">Contacto</a>
       @auth
         <a href="{{ route('messages.index') }}" class="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
@@ -61,6 +62,7 @@
       <a href="{{ route('portfolio.index') }}#inicio" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Inicio</a>
       <a href="{{ route('portfolio.index') }}#sistemas" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Sistemas</a>
       <a href="{{ route('portfolio.index') }}#servicios" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Servicios</a>
+      <a href="{{ route('portfolio.index') }}#planes" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Planes</a>
       <a href="{{ route('portfolio.index') }}#contacto" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Contacto</a>
       @auth
         <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">

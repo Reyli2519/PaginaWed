@@ -61,8 +61,21 @@
   <div
     id="toast"
     data-initial-message="{{ session('toast') }}"
-    class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 shadow-xl"
+    class="pointer-events-none fixed bottom-20 right-5 z-50 hidden rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 shadow-xl"
   ></div>
+
+  @if (! empty($brand?->whatsapp_href) && ! request()->routeIs('login', 'messages.*', 'admin.*'))
+    <a
+      href="{{ $brand->whatsapp_href }}?text={{ rawurlencode('Hola ' . ($brand->brand_name ?? 'BitacoraWeb') . ', vi su página web y me gustaría cotizar un proyecto para mi negocio.') }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-xs font-bold text-slate-950 shadow-xl shadow-emerald-500/30 hover:bg-emerald-400 transition-all hover:scale-105"
+    >
+      <i data-lucide="message-circle" class="h-4 w-4"></i>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+  @endif
 
   <script src="{{ asset('js/portfolio.js') }}"></script>
 </body>
