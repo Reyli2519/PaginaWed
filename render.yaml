@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: bitacoraweb
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: main
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: BitacoraWeb
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_LOCALE
+        value: es
+      - key: APP_FALLBACK_LOCALE
+        value: es
+      - key: APP_KEY
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: ADMIN_EMAIL
+        value: reyliandersongonzalezdiaz@gmail.com
+      - key: ADMIN_PASSWORD
+        value: BitacoraAdmin2026!
