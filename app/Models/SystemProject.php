@@ -63,6 +63,10 @@ class SystemProject extends Model
             return $this->cover_image;
         }
 
+        if (str_starts_with($this->cover_image, '/')) {
+            return asset(ltrim($this->cover_image, '/'));
+        }
+
         return Storage::url($this->cover_image);
     }
 }

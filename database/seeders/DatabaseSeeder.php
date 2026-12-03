@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             SystemProjectSeeder::class,
             PosDemoSeeder::class,
+            BookingSeeder::class,
+            ReceiptSeeder::class,
         ]);
     }
 }

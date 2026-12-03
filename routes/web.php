@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Apps\BookingController;
+use App\Http\Controllers\Apps\ReceiptApiController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BrandSettingController;
 use App\Http\Controllers\ContactMessageController;
@@ -12,13 +14,38 @@ Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/sistemas/{systemProject:slug}', [SystemProjectController::class, 'show'])->name('systems.show');
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
 
-Route::prefix('demos/inventario-pos')->name('demos.pos.')->group(function () {
+// Sistema 1: BitacoraPOS (Inventario y Ventas Multimoneda)
+Route::redirect('/demos/inventario-pos', '/apps/inventario-pos', 301);
+Route::prefix('apps/inventario-pos')->name('demos.pos.')->group(function () {
     Route::get('/', [PosDemoController::class, 'index'])->name('index');
     Route::post('/productos', [PosDemoController::class, 'storeProduct'])->middleware('throttle:30,1')->name('products.store');
     Route::patch('/productos/{posProduct}/stock', [PosDemoController::class, 'restockProduct'])->middleware('throttle:30,1')->name('products.restock');
     Route::delete('/productos/{posProduct}', [PosDemoController::class, 'destroyProduct'])->middleware('throttle:30,1')->name('products.destroy');
     Route::post('/ventas', [PosDemoController::class, 'storeSale'])->middleware('throttle:30,1')->name('sales.store');
-    Route::post('/reiniciar', [PosDemoController::class, 'resetDemo'])->middleware('throttle:10,1')->name('reset');
+    Route::get('/exportar-ventas', [PosDemoController::class, 'exportSalesCsv'])->name('sales.export');
+    Route::post('/reiniciar', [PosDemoController::class, 'resetDemo'])->middleware('auth')->name('reset');
+});
+
+// Sistema 2: AgendaPro (Portal de Citas y Reservas)
+Route::prefix('apps/citas-reservas')->name('apps.bookings.')->group(function () {
+    Route::get('/', [BookingController::class, 'index'])->name('index');
+    Route::post('/citas', [BookingController::class, 'storeAppointment'])->middleware('throttle:30,1')->name('appointments.store');
+    Route::patch('/citas/{appointment}/estado', [BookingController::class, 'updateStatus'])->middleware('throttle:30,1')->name('appointments.status');
+    Route::delete('/citas/{appointment}', [BookingController::class, 'destroyAppointment'])->middleware('throttle:30,1')->name('appointments.destroy');
+    Route::post('/servicios', [BookingController::class, 'storeService'])->middleware('throttle:20,1')->name('services.store');
+});
+
+// Sistema 3: NotifyDocs API (Comprobantes y Alertas + REST API v1)
+Route::prefix('apps/api-comprobantes')->name('apps.receipts.')->group(function () {
+    Route::get('/', [ReceiptApiController::class, 'index'])->name('index');
+    Route::post('/comprobantes', [ReceiptApiController::class, 'storeWeb'])->middleware('throttle:30,1')->name('store');
+    Route::delete('/comprobantes/{digitalReceipt}', [ReceiptApiController::class, 'destroy'])->middleware('throttle:30,1')->name('destroy');
+});
+
+Route::prefix('api/v1/comprobantes')->name('api.receipts.')->middleware('throttle:60,1')->group(function () {
+    Route::get('/', [ReceiptApiController::class, 'apiIndex'])->name('index');
+    Route::post('/', [ReceiptApiController::class, 'apiStore'])->name('store');
+    Route::get('/{receiptNumber}', [ReceiptApiController::class, 'apiShow'])->name('show');
 });
 
 Route::post('/contacto', [ContactMessageController::class, 'store'])
