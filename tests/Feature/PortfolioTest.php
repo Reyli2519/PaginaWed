@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\BookingService;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\PosProduct;
@@ -268,5 +269,68 @@ class PortfolioTest extends TestCase
             'total_usd' => 29.00,
             'total_bs' => 1740.00,
         ]);
+    }
+
+    public function test_agendapro_creates_appointment_and_prevents_double_booking(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $service = BookingService::query()->firstOrFail();
+        $date = now()->addDays(5)->toDateString();
+
+        $this->get(route('apps.bookings.index'))
+            ->assertStatus(200)
+            ->assertSee('AgendaPro · Portal de Citas y Reservas');
+
+        $payload = [
+            'booking_service_id' => $service->id,
+            'customer_name' => 'Mariana Castillo',
+            'customer_email' => 'mariana@correo.com',
+            'customer_phone' => '+58 4241112233',
+            'appointment_date' => $date,
+            'appointment_time' => '10:00',
+        ];
+
+        $this->post(route('apps.bookings.appointments.store'), $payload)
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('appointments', [
+            'customer_name' => 'Mariana Castillo',
+            'appointment_time' => '10:00',
+        ]);
+
+        // Intentar reservar el mismo horario debe fallar
+        $this->post(route('apps.bookings.appointments.store'), $payload)
+            ->assertSessionHasErrors('appointment_time');
+    }
+
+    public function test_notifydocs_api_issues_and_returns_json_receipt(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get(route('apps.receipts.index'))
+            ->assertStatus(200)
+            ->assertSee('NotifyDocs API · Comprobantes y Alertas');
+
+        $apiResponse = $this->postJson(route('api.receipts.store'), [
+            'customer_name' => 'Tech Solutions C.A.',
+            'customer_email' => 'pagos@techsolutions.ve',
+            'customer_phone' => '+58 4244969231',
+            'currency' => 'USD',
+            'tax_rate' => 16,
+            'notification_channel' => 'both',
+            'items' => [
+                ['description' => 'Desarrollo Web Laravel', 'qty' => 1, 'unit_price' => 500],
+            ],
+        ]);
+
+        $apiResponse->assertStatus(201)
+            ->assertJsonPath('status', 'created')
+            ->assertJsonPath('data.total', 580);
+
+        $receiptNumber = $apiResponse->json('data.receipt_number');
+
+        $this->getJson(route('api.receipts.show', $receiptNumber))
+            ->assertStatus(200)
+            ->assertJsonPath('data.receipt_number', $receiptNumber);
     }
 }

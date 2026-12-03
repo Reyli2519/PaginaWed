@@ -215,6 +215,30 @@ class PosDemoController extends Controller
 
         return redirect()
             ->route('demos.pos.index')
-            ->with('toast', 'Demo BitacoraPOS reiniciada con datos iniciales.');
+            ->with('toast', 'Datos de BitacoraPOS restaurados.');
+    }
+
+    public function exportSalesCsv()
+    {
+        $sales = PosSale::query()->latest()->get();
+
+        return response()->streamDownload(function () use ($sales) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Factura', 'Fecha', 'Cliente', 'Metodo de Pago', 'Tasa BCV', 'Total USD', 'Total Bs']);
+            foreach ($sales as $sale) {
+                fputcsv($out, [
+                    $sale->invoice_number,
+                    $sale->created_at?->format('Y-m-d H:i'),
+                    $sale->customer_name,
+                    $sale->payment_method,
+                    number_format($sale->exchange_rate, 2, '.', ''),
+                    number_format($sale->total_usd, 2, '.', ''),
+                    number_format($sale->total_bs, 2, '.', ''),
+                ]);
+            }
+            fclose($out);
+        }, 'bitacorapos-ventas-' . date('Ymd') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
     }
 }

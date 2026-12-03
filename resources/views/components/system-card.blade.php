@@ -68,8 +68,8 @@
     </button>
 
     @if ($system->primary_url)
-      <a href="{{ $system->primary_url }}" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-400 hover:text-white inline-flex items-center gap-1">
-        Demo <i data-lucide="external-link" class="h-3 w-3"></i>
+      <a href="{{ $system->primary_url }}" @if (str_starts_with($system->primary_url, 'http')) target="_blank" rel="noopener noreferrer" @endif class="text-xs font-medium text-cyan-300 hover:text-white inline-flex items-center gap-1">
+        Abrir sistema <i data-lucide="external-link" class="h-3 w-3"></i>
       </a>
     @else
       <span class="text-[11px] text-slate-500">Sin enlace aún</span>

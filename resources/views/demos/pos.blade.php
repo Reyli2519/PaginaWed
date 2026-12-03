@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'BitacoraPOS · Demo Interactiva de Inventario y Ventas · ' . $brand->brand_name)
-@section('meta_description', 'Prueba en vivo BitacoraPOS: sistema de inventario, punto de venta multimoneda USD/Bs, alertas de stock y cierre de caja diario desarrollado por BitacoraWeb.')
+@section('title', 'BitacoraPOS · Sistema de Inventario y Ventas Multimoneda · ' . $brand->brand_name)
+@section('meta_description', 'BitacoraPOS: sistema profesional de inventario, punto de venta multimoneda USD/Bs, alertas de stock y cierre de caja diario desarrollado por BitacoraWeb.')
 
 @section('content')
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
@@ -16,14 +16,14 @@
           <span class="text-slate-600">/</span>
           <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Demo Interactiva en Vivo
+            Sistema en Producción
           </span>
         </div>
         <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           BitacoraPOS · Inventario y Ventas Multimoneda
         </h1>
         <p class="mt-1 text-sm text-slate-400">
-          Prueba el sistema completo: registra ventas reales con descuento de stock, ajusta la tasa BCV, repone inventario y revisa el cierre de caja.
+          Gestión de punto de venta, descuento automático de inventario, conversión USD/Bs en vivo, cierre de caja y exportación CSV.
         </p>
       </div>
 
@@ -40,17 +40,24 @@
           />
         </div>
 
-        <form action="{{ route('demos.pos.reset') }}" method="POST" onsubmit="return confirm('¿Reiniciar los productos y ventas de la demo a sus valores iniciales?');">
-          @csrf
-          <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">
-            <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
-            Reiniciar demo
-          </button>
-        </form>
+        <a href="{{ route('demos.pos.sales.export') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors">
+          <i data-lucide="download" class="h-3.5 w-3.5"></i>
+          Exportar CSV
+        </a>
+
+        @auth
+          <form action="{{ route('demos.pos.reset') }}" method="POST" onsubmit="return confirm('¿Restaurar los datos iniciales de BitacoraPOS?');">
+            @csrf
+            <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition-colors">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+              Restaurar datos
+            </button>
+          </form>
+        @endauth
 
         <a href="{{ route('portfolio.index') }}#contacto" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors">
           <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-          Quiero este sistema
+          Implementar en mi negocio
         </a>
       </div>
     </div>
