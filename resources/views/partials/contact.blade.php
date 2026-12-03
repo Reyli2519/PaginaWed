@@ -1,6 +1,6 @@
-<section id="contacto" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-  <div class="grid gap-10 lg:grid-cols-2">
-    <div>
+<section id="contacto" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+  <div class="grid gap-8 lg:gap-10 lg:grid-cols-2">
+    <div class="min-w-0">
       <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Contacto directo</span>
       <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Hablemos sobre tu próximo sistema</h2>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">
@@ -73,7 +73,7 @@
     </div>
 
     <!-- Formulario de contacto persistente en BD (sin validaciones nativas HTML) -->
-    <form id="contact-form" action="{{ route('contact.store') }}" method="POST" novalidate class="glass-card rounded-2xl p-6 space-y-4">
+    <form id="contact-form" action="{{ route('contact.store') }}" method="POST" novalidate class="glass-card min-w-0 w-full rounded-2xl p-5 sm:p-6 space-y-4">
       @csrf
       <div class="hidden" aria-hidden="true">
         <label for="website">Sitio web</label>
@@ -116,12 +116,12 @@
 
       <div>
         <label for="sender_phone" class="block text-xs font-medium text-slate-300 mb-1.5">Número de WhatsApp / Teléfono</label>
-        <div class="flex rounded-xl border {{ $errors->has('sender_phone') || $errors->has('country_code') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 focus-within:border-emerald-500 transition-colors overflow-hidden" data-phone-group>
+        <div class="flex w-full max-w-full rounded-xl border {{ $errors->has('sender_phone') || $errors->has('country_code') ? 'border-rose-500/70' : 'border-slate-700' }} bg-slate-900/90 focus-within:border-emerald-500 transition-colors overflow-hidden" data-phone-group>
           <select
             id="country_code"
             name="country_code"
             aria-label="Código de país"
-            class="shrink-0 max-w-[125px] sm:max-w-none border-r border-slate-700/80 bg-slate-950/90 px-2 sm:px-2.5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer"
+            class="w-[108px] sm:w-auto shrink-0 border-r border-slate-700/80 bg-slate-950/90 px-2 sm:px-2.5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer"
           >
             @foreach (\App\Http\Requests\StoreContactMessageRequest::COUNTRY_CODES as $code => $label)
               <option value="{{ $code }}" @selected(old('country_code', '+58') === $code)>{{ $label }}</option>
@@ -135,7 +135,7 @@
             autocomplete="tel-national"
             value="{{ old('sender_phone') }}"
             placeholder="424 496 9231"
-            class="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+            class="w-full min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
           />
         </div>
         <p data-error-for="sender_phone" class="mt-1 text-xs text-rose-400 {{ $errors->has('sender_phone') || $errors->has('country_code') ? '' : 'hidden' }}">
@@ -146,7 +146,7 @@
       @if ($systems->isNotEmpty())
         <div>
           <label for="system_project_id" class="block text-xs font-medium text-slate-300 mb-1.5">Sistema de interés (opcional)</label>
-          <select id="system_project_id" name="system_project_id" class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+          <select id="system_project_id" name="system_project_id" class="w-full max-w-full truncate rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
             <option value="">Consulta general / Sistema a medida</option>
             @php $selectedSystemId = old('system_project_id', request()->query('sistema')); @endphp
             @foreach ($systems as $sys)

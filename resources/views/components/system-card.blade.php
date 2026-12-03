@@ -5,7 +5,7 @@
   data-category-slug="{{ $system->category?->slug ?? 'general' }}"
   data-status="{{ $system->status }}"
   data-search-text="{{ mb_strtolower($system->title . ' ' . $system->description . ' ' . ($system->category?->name ?? '') . ' ' . implode(' ', $system->tags ?? [])) }}"
-  class="glass-card flex flex-col justify-between rounded-2xl p-6 hover:border-emerald-500/40 transition-all"
+  class="glass-card min-w-0 flex flex-col justify-between rounded-2xl p-5 sm:p-6 hover:border-emerald-500/40 transition-all"
 >
   <div>
     @if ($system->cover_image_url)

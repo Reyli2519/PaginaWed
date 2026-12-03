@@ -7,7 +7,7 @@
 
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       @foreach ($services as $service)
-        <div class="glass-card rounded-2xl p-6">
+        <div class="glass-card min-w-0 rounded-2xl p-5 sm:p-6">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl {{ $service->icon_wrapper_classes }}">
             <i data-lucide="{{ $service->icon }}" class="h-5 w-5"></i>
           </div>
