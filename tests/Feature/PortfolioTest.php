@@ -11,6 +11,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -52,11 +53,12 @@ class PortfolioTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->where('email', 'bitacoraweb02@gmail.com')->firstOrFail();
+        $admin->update(['password' => Hash::make('test-secret-password')]);
         $category = Category::query()->firstOrFail();
 
         $loginResponse = $this->post(route('login.attempt'), [
             'email' => $admin->email,
-            'password' => 'BitacoraAdmin2026!',
+            'password' => 'test-secret-password',
         ]);
         $loginResponse->assertRedirect(route('portfolio.index'));
         $this->assertAuthenticatedAs($admin);
