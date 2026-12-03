@@ -263,13 +263,15 @@
                         +5 stock
                       </button>
                     </form>
-                    <form action="{{ route('demos.pos.products.destroy', $product) }}" method="POST" onsubmit="return confirm('¿Eliminar este producto del inventario?');">
-                      @csrf
-                      @method('DELETE')
-                      <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
-                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                      </button>
-                    </form>
+                    @auth
+                      <form action="{{ route('demos.pos.products.destroy', $product) }}" method="POST" onsubmit="return confirm('¿Eliminar este producto del inventario?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
+                          <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                        </button>
+                      </form>
+                    @endauth
                   </div>
                 </td>
               </tr>
@@ -496,17 +498,35 @@
 
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2';
-          row.innerHTML = `
-            <div class="min-w-0">
-              <p class="truncate text-xs font-semibold text-white">${item.name}</p>
-              <p class="text-[11px] text-slate-400">$${item.price.toFixed(2)} c/u · Sub: <span class="text-emerald-300 font-semibold">$${sub.toFixed(2)}</span></p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-dec="${item.id}" class="h-6 w-6 rounded-md border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">-</button>
-              <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
-              <button type="button" data-inc="${item.id}" class="h-6 w-6 rounded-md border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">+</button>
-            </div>
-          `;
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const titleP = document.createElement('p');
+          titleP.className = 'truncate text-xs font-semibold text-white';
+          titleP.textContent = item.name;
+          const priceP = document.createElement('p');
+          priceP.className = 'text-[11px] text-slate-400';
+          priceP.textContent = `$${item.price.toFixed(2)} c/u · Sub: $${sub.toFixed(2)}`;
+          info.append(titleP, priceP);
+
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-1.5 shrink-0';
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.dataset.dec = String(item.id);
+          decBtn.className = 'h-6 w-6 rounded-md border border-slate-700 text-xs text-slate-300 hover:bg-slate-800';
+          decBtn.textContent = '-';
+          const qtySpan = document.createElement('span');
+          qtySpan.className = 'w-5 text-center text-xs font-bold text-white';
+          qtySpan.textContent = String(item.qty);
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.dataset.inc = String(item.id);
+          incBtn.className = 'h-6 w-6 rounded-md border border-slate-700 text-xs text-slate-300 hover:bg-slate-800';
+          incBtn.textContent = '+';
+          controls.append(decBtn, qtySpan, incBtn);
+
+          row.append(info, controls);
           cartWrap.appendChild(row);
         });
 
@@ -617,7 +637,12 @@
           items.forEach((it) => {
             const p = document.createElement('div');
             p.className = 'flex items-center justify-between text-slate-300';
-            p.innerHTML = `<span>${it.qty}x ${it.name}</span><span class="font-semibold text-white">$${Number(it.subtotal_usd).toFixed(2)}</span>`;
+            const left = document.createElement('span');
+            left.textContent = `${it.qty}x ${it.name}`;
+            const right = document.createElement('span');
+            right.className = 'font-semibold text-white';
+            right.textContent = `$${Number(it.subtotal_usd).toFixed(2)}`;
+            p.append(left, right);
             itemsWrap.appendChild(p);
           });
 

@@ -7,6 +7,7 @@ use App\Models\BrandSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -32,9 +33,15 @@ class LoginController extends Controller
         ]);
 
         $throttleKey = Str::transliterate(Str::lower($credentials['email']) . '|' . $request->ip());
+        $ipThrottleKey = 'login-ip|' . $request->ip();
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
+        if (RateLimiter::tooManyAttempts($throttleKey, 5) || RateLimiter::tooManyAttempts($ipThrottleKey, 15)) {
+            $seconds = max(RateLimiter::availableIn($throttleKey), RateLimiter::availableIn($ipThrottleKey));
+
+            Log::warning('Admin login rate-limited', [
+                'email' => $credentials['email'],
+                'ip' => $request->ip(),
+            ]);
 
             return back()
                 ->withInput($request->only('email', 'remember'))
@@ -45,6 +52,12 @@ class LoginController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($ipThrottleKey, 300);
+
+            Log::warning('Admin login failed', [
+                'email' => $credentials['email'],
+                'ip' => $request->ip(),
+            ]);
 
             return back()
                 ->withInput($request->only('email', 'remember'))
@@ -54,7 +67,13 @@ class LoginController extends Controller
         }
 
         RateLimiter::clear($throttleKey);
+        RateLimiter::clear($ipThrottleKey);
         $request->session()->regenerate();
+
+        Log::info('Admin login succeeded', [
+            'email' => $credentials['email'],
+            'ip' => $request->ip(),
+        ]);
 
         return redirect()
             ->intended(route('portfolio.index'))

@@ -236,13 +236,15 @@
                   >
                     Ver recibo
                   </button>
-                  <form action="{{ route('apps.receipts.destroy', $receipt) }}" method="POST" onsubmit="return confirm('¿Eliminar este comprobante?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
-                      <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                    </button>
-                  </form>
+                  @auth
+                    <form action="{{ route('apps.receipts.destroy', $receipt) }}" method="POST" onsubmit="return confirm('¿Eliminar este comprobante?');">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
+                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                      </button>
+                    </form>
+                  @endauth
                 </div>
               </td>
             </tr>
@@ -369,7 +371,12 @@
           items.forEach((it) => {
             const row = document.createElement('div');
             row.className = 'flex justify-between text-slate-300';
-            row.innerHTML = `<span>${it.qty}x ${it.description}</span><span class="font-semibold text-white">${sym}${Number(it.line_total).toFixed(2)}</span>`;
+            const left = document.createElement('span');
+            left.textContent = `${it.qty}x ${it.description}`;
+            const right = document.createElement('span');
+            right.className = 'font-semibold text-white';
+            right.textContent = `${sym}${Number(it.line_total).toFixed(2)}`;
+            row.append(left, right);
             itemsDiv.appendChild(row);
           });
 

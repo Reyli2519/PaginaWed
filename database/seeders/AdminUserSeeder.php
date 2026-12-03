@@ -14,24 +14,17 @@ class AdminUserSeeder extends Seeder
         $email = env('ADMIN_EMAIL', 'bitacoraweb02@gmail.com');
         $password = env('ADMIN_PASSWORD');
 
-        if (is_string($password) && $password !== '') {
-            User::query()->updateOrCreate(
-                ['email' => $email],
-                [
-                    'name' => 'BitacoraWeb Admin',
-                    'password' => Hash::make($password),
-                    'email_verified_at' => now(),
-                ]
-            );
-
-            return;
+        if (! $password) {
+            $password = app()->environment(['local', 'testing'])
+                ? 'BitacoraAdmin2026!'
+                : Str::password(24);
         }
 
         User::query()->firstOrCreate(
             ['email' => $email],
             [
                 'name' => 'BitacoraWeb Admin',
-                'password' => Hash::make(Str::password(32)),
+                'password' => Hash::make($password),
                 'email_verified_at' => now(),
             ]
         );

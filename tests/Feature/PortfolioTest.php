@@ -380,4 +380,36 @@ class PortfolioTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Clínica Dental');
     }
+
+    public function test_security_headers_and_destructive_route_protection_and_password_change(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $admin = User::query()->where('email', 'bitacoraweb02@gmail.com')->firstOrFail();
+        $product = PosProduct::query()->firstOrFail();
+
+        // Cabeceras HTTP de seguridad
+        $this->get('/')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+        // Invitados no pueden eliminar productos ni acceder a /admin/seguridad
+        $this->delete(route('demos.pos.products.destroy', $product))->assertRedirect(route('login'));
+        $this->get(route('admin.security'))->assertRedirect(route('login'));
+
+        // Admin puede abrir seguridad y cambiar contraseña con validación de contraseña actual
+        $this->actingAs($admin)->get(route('admin.security'))->assertStatus(200);
+
+        $this->actingAs($admin)->put(route('admin.password.update'), [
+            'current_password' => 'WrongPassword123',
+            'password' => 'NuevaClaveSegura2026',
+            'password_confirmation' => 'NuevaClaveSegura2026',
+        ])->assertSessionHasErrors('current_password');
+
+        $this->actingAs($admin)->put(route('admin.password.update'), [
+            'current_password' => 'BitacoraAdmin2026!',
+            'password' => 'NuevaClaveSegura2026',
+            'password_confirmation' => 'NuevaClaveSegura2026',
+        ])->assertRedirect(route('admin.security'));
+    }
 }

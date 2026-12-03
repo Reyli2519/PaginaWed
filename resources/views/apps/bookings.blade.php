@@ -204,13 +204,15 @@
                     </select>
                   </form>
 
-                  <form action="{{ route('apps.bookings.appointments.destroy', $appointment) }}" method="POST" onsubmit="return confirm('¿Eliminar esta cita?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
-                      <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                    </button>
-                  </form>
+                  @auth
+                    <form action="{{ route('apps.bookings.appointments.destroy', $appointment) }}" method="POST" onsubmit="return confirm('¿Eliminar esta cita?');">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="rounded-lg border border-rose-500/30 p-1 text-rose-300 hover:bg-rose-500/10" title="Eliminar">
+                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                      </button>
+                    </form>
+                  @endauth
                 </div>
               </div>
             </div>

@@ -4,6 +4,7 @@ use App\Http\Controllers\Apps\BookingController;
 use App\Http\Controllers\Apps\ReceiptApiController;
 use App\Http\Controllers\Apps\ShowcaseController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\BrandSettingController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\Demos\PosDemoController;
@@ -31,7 +32,7 @@ Route::prefix('apps/inventario-pos')->name('demos.pos.')->group(function () {
     Route::get('/', [PosDemoController::class, 'index'])->name('index');
     Route::post('/productos', [PosDemoController::class, 'storeProduct'])->middleware('throttle:30,1')->name('products.store');
     Route::patch('/productos/{posProduct}/stock', [PosDemoController::class, 'restockProduct'])->middleware('throttle:30,1')->name('products.restock');
-    Route::delete('/productos/{posProduct}', [PosDemoController::class, 'destroyProduct'])->middleware('throttle:30,1')->name('products.destroy');
+    Route::delete('/productos/{posProduct}', [PosDemoController::class, 'destroyProduct'])->middleware(['auth', 'throttle:30,1'])->name('products.destroy');
     Route::post('/ventas', [PosDemoController::class, 'storeSale'])->middleware('throttle:30,1')->name('sales.store');
     Route::get('/exportar-ventas', [PosDemoController::class, 'exportSalesCsv'])->name('sales.export');
     Route::post('/reiniciar', [PosDemoController::class, 'resetDemo'])->middleware('auth')->name('reset');
@@ -42,7 +43,7 @@ Route::prefix('apps/citas-reservas')->name('apps.bookings.')->group(function () 
     Route::get('/', [BookingController::class, 'index'])->name('index');
     Route::post('/citas', [BookingController::class, 'storeAppointment'])->middleware('throttle:30,1')->name('appointments.store');
     Route::patch('/citas/{appointment}/estado', [BookingController::class, 'updateStatus'])->middleware('throttle:30,1')->name('appointments.status');
-    Route::delete('/citas/{appointment}', [BookingController::class, 'destroyAppointment'])->middleware('throttle:30,1')->name('appointments.destroy');
+    Route::delete('/citas/{appointment}', [BookingController::class, 'destroyAppointment'])->middleware(['auth', 'throttle:30,1'])->name('appointments.destroy');
     Route::post('/servicios', [BookingController::class, 'storeService'])->middleware('throttle:20,1')->name('services.store');
 });
 
@@ -50,7 +51,7 @@ Route::prefix('apps/citas-reservas')->name('apps.bookings.')->group(function () 
 Route::prefix('apps/api-comprobantes')->name('apps.receipts.')->group(function () {
     Route::get('/', [ReceiptApiController::class, 'index'])->name('index');
     Route::post('/comprobantes', [ReceiptApiController::class, 'storeWeb'])->middleware('throttle:30,1')->name('store');
-    Route::delete('/comprobantes/{digitalReceipt}', [ReceiptApiController::class, 'destroy'])->middleware('throttle:30,1')->name('destroy');
+    Route::delete('/comprobantes/{digitalReceipt}', [ReceiptApiController::class, 'destroy'])->middleware(['auth', 'throttle:30,1'])->name('destroy');
 });
 
 Route::prefix('api/v1/comprobantes')->name('api.receipts.')->middleware('throttle:60,1')->group(function () {
@@ -72,6 +73,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/admin/logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/admin/seguridad', [PasswordController::class, 'edit'])->name('admin.security');
+    Route::put('/admin/seguridad/password', [PasswordController::class, 'update'])
+        ->middleware('throttle:10,1')
+        ->name('admin.password.update');
 
     Route::prefix('sistemas')->name('systems.')->group(function () {
         Route::post('/', [SystemProjectController::class, 'store'])->name('store');

@@ -23,6 +23,7 @@
             </span>
           @endif
         </a>
+        <a href="{{ route('admin.security') }}" class="hover:text-emerald-400 transition-colors">Seguridad</a>
       @endauth
     </nav>
 
