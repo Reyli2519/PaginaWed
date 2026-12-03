@@ -24,6 +24,7 @@
             </span>
           @endif
         </a>
+        <a href="{{ route('admin.plans.index') }}" class="hover:text-emerald-400 transition-colors">Admin Planes</a>
         <a href="{{ route('admin.security') }}" class="hover:text-emerald-400 transition-colors">Seguridad</a>
       @endauth
     </nav>
@@ -67,6 +68,12 @@
       @auth
         <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">
           Mensajes @if (($unreadMessagesCount ?? 0) > 0) ({{ $unreadMessagesCount }}) @endif
+        </a>
+        <a href="{{ route('admin.plans.index') }}" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">
+          Administrar Planes
+        </a>
+        <a href="{{ route('admin.security') }}" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">
+          Seguridad
         </a>
         <form action="{{ route('logout') }}" method="POST" class="pt-1">
           @csrf

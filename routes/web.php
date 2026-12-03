@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PricingPlanController;
 use App\Http\Controllers\Apps\BookingController;
 use App\Http\Controllers\Apps\ReceiptApiController;
 use App\Http\Controllers\Apps\ShowcaseController;
@@ -77,6 +78,13 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/seguridad/password', [PasswordController::class, 'update'])
         ->middleware('throttle:10,1')
         ->name('admin.password.update');
+
+    Route::prefix('admin/planes')->name('admin.plans.')->group(function () {
+        Route::get('/', [PricingPlanController::class, 'index'])->name('index');
+        Route::post('/', [PricingPlanController::class, 'store'])->name('store');
+        Route::put('/{pricingPlan}', [PricingPlanController::class, 'update'])->name('update');
+        Route::delete('/{pricingPlan}', [PricingPlanController::class, 'destroy'])->name('destroy');
+    });
 
     Route::prefix('sistemas')->name('systems.')->group(function () {
         Route::post('/', [SystemProjectController::class, 'store'])->name('store');

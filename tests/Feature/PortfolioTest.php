@@ -6,6 +6,7 @@ use App\Models\BookingService;
 use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\PosProduct;
+use App\Models\PricingPlan;
 use App\Models\SystemProject;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -420,5 +421,37 @@ class PortfolioTest extends TestCase
             'password' => 'NuevaClaveSegura2026',
             'password_confirmation' => 'NuevaClaveSegura2026',
         ])->assertRedirect(route('admin.security'));
+    }
+
+    public function test_admin_can_manage_pricing_plans_and_guests_are_blocked(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $admin = User::query()->where('email', 'bitacoraweb02@gmail.com')->firstOrFail();
+        $plan = PricingPlan::query()->where('name', 'Menú Digital QR')->firstOrFail();
+
+        $this->get(route('admin.plans.index'))->assertRedirect(route('login'));
+        $this->put(route('admin.plans.update', $plan), [])->assertRedirect(route('login'));
+
+        $this->actingAs($admin)->get(route('admin.plans.index'))
+            ->assertStatus(200)
+            ->assertSee('Menú Digital QR');
+
+        $this->actingAs($admin)->put(route('admin.plans.update', $plan), [
+            'name' => 'Menú Digital QR Pro',
+            'tag' => 'Restaurantes',
+            'price_usd' => 45,
+            'price_label' => 'A medida',
+            'description' => 'Carta digital con QR y pedidos directos.',
+            'features_text' => "Fotos HD\nTasa BCV en vivo",
+            'cta_text' => 'Pedir Menú Pro',
+            'is_featured' => 0,
+            'is_active' => 1,
+            'sort_order' => 1,
+        ])->assertRedirect(route('admin.plans.index'));
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('Menú Digital QR Pro')
+            ->assertSee('$45');
     }
 }

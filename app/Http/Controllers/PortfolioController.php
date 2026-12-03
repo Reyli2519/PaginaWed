@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BrandSetting;
 use App\Models\Category;
 use App\Models\ContactMessage;
+use App\Models\PricingPlan;
 use App\Models\Service;
 use App\Models\SystemProject;
 use App\Services\BcvRateService;
@@ -27,6 +28,11 @@ class PortfolioController extends Controller
             ->latest()
             ->get();
         $services = Service::query()->orderBy('sort_order')->get();
+        $plans = PricingPlan::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
         $bcvInfo = $this->bcvRateService->getOfficialRate();
         $exchangeRate = (float) ($bcvInfo['rate'] ?? BcvRateService::FALLBACK_RATE);
         $unreadMessagesCount = auth()->check()
@@ -38,6 +44,7 @@ class PortfolioController extends Controller
             'categories',
             'systems',
             'services',
+            'plans',
             'bcvInfo',
             'exchangeRate',
             'unreadMessagesCount'
