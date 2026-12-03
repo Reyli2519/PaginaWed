@@ -29,15 +29,31 @@
 
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="glass-card flex items-center gap-2 rounded-xl px-3 py-2">
-          <span class="text-[11px] font-medium text-slate-400">Tasa BCV (Bs/$):</span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full {{ ($bcvInfo['is_live'] ?? false) ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400' }}" id="bcv-status-dot"></span>
+              <span class="text-[11px] font-medium text-slate-300">Tasa BCV (Bs/$):</span>
+            </div>
+            <p id="bcv-meta-text" class="text-[10px] text-slate-400 leading-tight">
+              {{ $bcvInfo['source'] ?? 'BCV Oficial' }} · {{ $bcvInfo['updated_at'] ?? '' }}
+            </p>
+          </div>
           <input
             id="pos-rate-input"
             type="number"
             step="0.01"
             min="1"
             value="{{ number_format($exchangeRate, 2, '.', '') }}"
-            class="w-20 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs font-bold text-emerald-300 focus:border-emerald-500 focus:outline-none"
+            class="w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs font-bold text-emerald-300 focus:border-emerald-500 focus:outline-none"
           />
+          <button
+            id="btn-refresh-bcv"
+            type="button"
+            title="Actualizar tasa oficial BCV"
+            class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-1.5 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+          >
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+          </button>
         </div>
 
         <a href="{{ route('demos.pos.sales.export') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors">
@@ -547,6 +563,31 @@
       });
 
       rateInput?.addEventListener('input', refreshBsPrices);
+
+      const refreshBcvBtn = document.getElementById('btn-refresh-bcv');
+      const bcvMetaText = document.getElementById('bcv-meta-text');
+      refreshBcvBtn?.addEventListener('click', async () => {
+        refreshBcvBtn.disabled = true;
+        refreshBcvBtn.classList.add('opacity-60');
+        try {
+          const res = await fetch('{{ route('api.bcv.rate', ['refresh' => 1]) }}', {
+            headers: { Accept: 'application/json' },
+          });
+          const payload = await res.json();
+          if (payload?.data?.rate && rateInput) {
+            rateInput.value = Number(payload.data.rate).toFixed(2);
+            if (bcvMetaText) {
+              bcvMetaText.textContent = `${payload.data.source} · ${payload.data.updated_at}`;
+            }
+            refreshBsPrices();
+          }
+        } catch (_) {
+          // Mantener tasa actual si falla la red
+        } finally {
+          refreshBcvBtn.disabled = false;
+          refreshBcvBtn.classList.remove('opacity-60');
+        }
+      });
 
       searchInput?.addEventListener('input', () => {
         const q = searchInput.value.trim().toLowerCase();

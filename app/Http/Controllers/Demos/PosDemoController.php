@@ -7,7 +7,9 @@ use App\Models\BrandSetting;
 use App\Models\ContactMessage;
 use App\Models\PosProduct;
 use App\Models\PosSale;
+use App\Services\BcvRateService;
 use Database\Seeders\PosDemoSeeder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,13 +26,18 @@ class PosDemoController extends Controller
         'Transferencia Bs',
     ];
 
+    public function __construct(private readonly BcvRateService $bcvRateService)
+    {
+    }
+
     public function index(Request $request): View
     {
         $brand = BrandSetting::current();
         $products = PosProduct::query()->orderBy('name')->get();
         $sales = PosSale::query()->latest()->limit(20)->get();
 
-        $exchangeRate = (float) $request->session()->get('pos_exchange_rate', 62.50);
+        $bcvInfo = $this->bcvRateService->getOfficialRate();
+        $exchangeRate = (float) ($bcvInfo['rate'] ?? BcvRateService::FALLBACK_RATE);
         $totalSalesUsd = (float) PosSale::query()->sum('total_usd');
         $totalSalesBs = (float) PosSale::query()->sum('total_bs');
         $salesCount = PosSale::query()->count();
@@ -51,6 +58,7 @@ class PosDemoController extends Controller
             'products',
             'sales',
             'exchangeRate',
+            'bcvInfo',
             'totalSalesUsd',
             'totalSalesBs',
             'salesCount',
@@ -59,6 +67,17 @@ class PosDemoController extends Controller
             'cashCloseByMethod',
             'unreadMessagesCount'
         ));
+    }
+
+    public function bcvRateApi(Request $request): JsonResponse
+    {
+        $force = $request->boolean('refresh');
+        $bcvInfo = $this->bcvRateService->getOfficialRate($force);
+
+        return response()->json([
+            'status' => 'ok',
+            'data' => $bcvInfo,
+        ]);
     }
 
     public function storeProduct(Request $request): RedirectResponse

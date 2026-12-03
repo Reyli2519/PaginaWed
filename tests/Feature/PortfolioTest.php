@@ -10,6 +10,8 @@ use App\Models\SystemProject;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -332,5 +334,25 @@ class PortfolioTest extends TestCase
         $this->getJson(route('api.receipts.show', $receiptNumber))
             ->assertStatus(200)
             ->assertJsonPath('data.receipt_number', $receiptNumber);
+    }
+
+    public function test_bcv_rate_api_fetches_and_caches_official_rate(): void
+    {
+        Cache::flush();
+        Http::fake([
+            've.dolarapi.com/*' => Http::response([
+                'moneda' => 'USD',
+                'fuente' => 'oficial',
+                'promedio' => 932.0864,
+                'fechaActualizacion' => '2026-12-02T00:00:00-04:00',
+            ], 200),
+        ]);
+
+        $response = $this->getJson(route('api.bcv.rate'));
+
+        $response->assertStatus(200)
+            ->assertJsonPath('status', 'ok')
+            ->assertJsonPath('data.rate', 932.09)
+            ->assertJsonPath('data.is_live', true);
     }
 }

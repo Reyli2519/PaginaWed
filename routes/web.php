@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/sistemas/{systemProject:slug}', [SystemProjectController::class, 'show'])->name('systems.show');
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
+Route::get('/api/v1/tasa-bcv', [PosDemoController::class, 'bcvRateApi'])
+    ->middleware('throttle:30,1')
+    ->name('api.bcv.rate');
 
 // Sistema 1: BitacoraPOS (Inventario y Ventas Multimoneda)
 Route::redirect('/demos/inventario-pos', '/apps/inventario-pos', 301);
