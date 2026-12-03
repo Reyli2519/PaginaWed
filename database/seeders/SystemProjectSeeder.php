@@ -13,6 +13,9 @@ class SystemProjectSeeder extends Seeder
         $posCategory = Category::query()->where('slug', 'gestion-pos')->first();
         $webCategory = Category::query()->where('slug', 'web-app')->first();
         $apiCategory = Category::query()->where('slug', 'api-bot')->first();
+        $menuCategory = Category::query()->where('slug', 'menu-digital')->first();
+        $catalogCategory = Category::query()->where('slug', 'catalogo-virtual')->first();
+        $pymeCategory = Category::query()->where('slug', 'web-pyme')->first();
 
         SystemProject::query()->whereIn('slug', [
             'sistema-de-inventario-y-ventas-ejemplo',
@@ -26,8 +29,8 @@ class SystemProjectSeeder extends Seeder
                 'title' => 'BitacoraPOS · Inventario y Ventas Multimoneda',
                 'slug' => 'bitacorapos-inventario-y-ventas',
                 'status' => 'En vivo',
-                'description' => 'Plataforma integral de punto de venta (POS) y control de inventario para comercios y PyMEs. Gestiona catálogo de productos, alertas automáticas de stock mínimo, conversión en vivo USD/Bs (tasa BCV), facturación rápida, exportación CSV y cierre de caja diario.',
-                'tags' => ['Laravel', 'POS Multimoneda', 'USD / Bs BCV', 'MySQL / SQLite', 'Tailwind CSS'],
+                'description' => 'Plataforma integral de punto de venta (POS) y control de inventario para comercios y PyMEs. Gestiona catálogo de productos, alertas automáticas de stock mínimo, tasa BCV oficial en vivo, facturación rápida, exportación CSV y cierre de caja diario.',
+                'tags' => ['Laravel', 'POS Multimoneda', 'Tasa BCV en vivo', 'MySQL / SQLite'],
                 'demo_url' => '/apps/inventario-pos',
                 'repository_url' => 'https://github.com/Reyli2519/BitacoraPOS',
                 'cover_image' => '/images/systems/bitacorapos-cover.jpg',
@@ -57,6 +60,45 @@ class SystemProjectSeeder extends Seeder
                 'demo_url' => '/apps/api-comprobantes',
                 'repository_url' => 'https://github.com/Reyli2519/NotifyDocs-API',
                 'cover_image' => '/images/systems/notifydocs-cover.jpg',
+                'is_featured' => true,
+                'is_published' => true,
+            ],
+            [
+                'category_id' => $menuCategory?->id,
+                'title' => 'Sabor Urbano · Menú Digital Interactivo',
+                'slug' => 'sabor-urbano-menu-digital',
+                'status' => 'En vivo',
+                'description' => 'Carta digital interactiva con código QR para restaurantes, cafés y comida rápida. Incluye categorías, precios automáticos en USD y bolívares (tasa BCV), carrito de pedidos y envío directo por WhatsApp para delivery o retiro en local.',
+                'tags' => ['Menú Digital', 'Código QR', 'Pedidos WhatsApp', 'Tasa BCV'],
+                'demo_url' => '/ejemplos/menu-digital',
+                'repository_url' => null,
+                'cover_image' => '/images/systems/menu-digital-cover.jpg',
+                'is_featured' => true,
+                'is_published' => true,
+            ],
+            [
+                'category_id' => $catalogCategory?->id,
+                'title' => 'ModaNova · Catálogo Virtual con Carrito',
+                'slug' => 'modanova-catalogo-virtual',
+                'status' => 'En vivo',
+                'description' => 'Catálogo virtual autogestionable para tiendas de ropa, calzado, accesorios y emprendimientos. Permite buscar productos, seleccionar tallas o colores, calcular precios en USD/Bs y cerrar pedidos directo en WhatsApp.',
+                'tags' => ['Catálogo Virtual', 'Tienda Online', 'WhatsApp', 'Tasa BCV'],
+                'demo_url' => '/ejemplos/catalogo-virtual',
+                'repository_url' => null,
+                'cover_image' => '/images/systems/catalogo-virtual-cover.jpg',
+                'is_featured' => true,
+                'is_published' => true,
+            ],
+            [
+                'category_id' => $pymeCategory?->id,
+                'title' => 'Clínica Dental Sonrisa · Web Corporativa PyME',
+                'slug' => 'clinica-sonrisa-web-pyme',
+                'status' => 'En vivo',
+                'description' => 'Sitio web moderno y adaptable a teléfonos diseñado para pequeñas empresas, consultorios y marcas locales que desean proyectar confianza, mostrar sus servicios y captar clientes desde Google y redes sociales.',
+                'tags' => ['Web PyME', 'Landing Page', 'Diseño Móvil', 'SEO Local'],
+                'demo_url' => '/ejemplos/web-pyme',
+                'repository_url' => null,
+                'cover_image' => '/images/systems/web-pyme-cover.jpg',
                 'is_featured' => true,
                 'is_published' => true,
             ],

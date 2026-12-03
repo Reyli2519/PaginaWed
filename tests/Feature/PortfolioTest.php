@@ -355,4 +355,24 @@ class PortfolioTest extends TestCase
             ->assertJsonPath('data.rate', 932.09)
             ->assertJsonPath('data.is_live', true);
     }
+
+    public function test_showcase_pages_for_small_businesses_render_successfully(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        Http::fake([
+            've.dolarapi.com/*' => Http::response(['promedio' => 932.09], 200),
+        ]);
+
+        $this->get(route('showcases.menu'))
+            ->assertStatus(200)
+            ->assertSee('Sabor Urbano');
+
+        $this->get(route('showcases.catalog'))
+            ->assertStatus(200)
+            ->assertSee('ModaNova');
+
+        $this->get(route('showcases.pyme'))
+            ->assertStatus(200)
+            ->assertSee('Clínica Dental');
+    }
 }

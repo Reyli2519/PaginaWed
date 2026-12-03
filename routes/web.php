@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Apps\BookingController;
 use App\Http\Controllers\Apps\ReceiptApiController;
+use App\Http\Controllers\Apps\ShowcaseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BrandSettingController;
 use App\Http\Controllers\ContactMessageController;
@@ -16,6 +17,13 @@ Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitem
 Route::get('/api/v1/tasa-bcv', [PosDemoController::class, 'bcvRateApi'])
     ->middleware('throttle:30,1')
     ->name('api.bcv.rate');
+
+// Páginas de ejemplo: Menú Digital, Catálogo Virtual y Web Corporativa PyME
+Route::prefix('ejemplos')->name('showcases.')->group(function () {
+    Route::get('/menu-digital', [ShowcaseController::class, 'menuDigital'])->name('menu');
+    Route::get('/catalogo-virtual', [ShowcaseController::class, 'catalogoVirtual'])->name('catalog');
+    Route::get('/web-pyme', [ShowcaseController::class, 'webPyme'])->name('pyme');
+});
 
 // Sistema 1: BitacoraPOS (Inventario y Ventas Multimoneda)
 Route::redirect('/demos/inventario-pos', '/apps/inventario-pos', 301);

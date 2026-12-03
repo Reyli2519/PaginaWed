@@ -14,8 +14,8 @@ class BrandSettingSeeder extends Seeder
             [
                 'brand_name' => 'BitacoraWeb',
                 'location_badge' => 'Desarrollo de Software · Venezuela',
-                'hero_title' => 'Soluciones digitales y sistemas a la medida para hacer crecer tu negocio.',
-                'hero_subtitle' => 'Espacio oficial para explorar demos funcionales, aplicaciones web y herramientas de gestión desarrolladas con código limpio y enfoque práctico.',
+                'hero_title' => 'Sistemas a la medida, páginas web, menús digitales y catálogos virtuales para hacer crecer tu negocio.',
+                'hero_subtitle' => 'Ayudamos a pequeñas empresas, comercios y emprendedores a profesionalizar su marca con páginas web modernas, menús digitales con QR, catálogos virtuales y sistemas de gestión conectados a tasa BCV.',
                 'email' => 'bitacoraweb02@gmail.com',
                 'phone' => '04244969231',
                 'github_url' => 'https://github.com/Reyli2519/PaginaWed',
