@@ -1,3 +1,9 @@
+html,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #090d16;
@@ -17,4 +23,13 @@ body {
 
 .system-card-hidden {
   display: none !important;
+}
+
+/* Evita zoom automático en iOS al enfocar inputs en móvil */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }

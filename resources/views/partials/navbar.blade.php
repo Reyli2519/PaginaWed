@@ -55,23 +55,26 @@
   </div>
 
   <!-- Menú móvil -->
-  <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#0b101b] px-4 py-3 md:hidden">
-    <div class="flex flex-col gap-2 text-sm font-medium text-slate-300">
-      <a href="{{ route('portfolio.index') }}#inicio" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Inicio</a>
-      <a href="{{ route('portfolio.index') }}#sistemas" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Sistemas</a>
-      <a href="{{ route('portfolio.index') }}#servicios" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Servicios</a>
-      <a href="{{ route('portfolio.index') }}#contacto" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">Contacto</a>
+  <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#0b101b]/95 backdrop-blur-md px-4 py-4 md:hidden">
+    <div class="flex flex-col gap-1.5 text-sm font-medium text-slate-300">
+      <a href="{{ route('portfolio.index') }}#inicio" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Inicio</a>
+      <a href="{{ route('portfolio.index') }}#sistemas" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Sistemas</a>
+      <a href="{{ route('portfolio.index') }}#servicios" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Servicios</a>
+      <a href="{{ route('portfolio.index') }}#contacto" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">Contacto</a>
       @auth
-        <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-slate-800/70">
+        <a href="{{ route('messages.index') }}" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70">
           Mensajes @if (($unreadMessagesCount ?? 0) > 0) ({{ $unreadMessagesCount }}) @endif
         </a>
         <form action="{{ route('logout') }}" method="POST" class="pt-1">
           @csrf
-          <button type="submit" class="w-full text-left rounded-lg px-3 py-2 text-rose-300 hover:bg-rose-500/10">
+          <button type="submit" class="w-full text-left rounded-lg px-3 py-2.5 text-rose-300 hover:bg-rose-500/10">
             Cerrar sesión
           </button>
         </form>
       @endauth
+      <a href="{{ route('portfolio.index') }}#contacto" class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition-colors">
+        Cotizar proyecto
+      </a>
     </div>
   </div>
 </header>

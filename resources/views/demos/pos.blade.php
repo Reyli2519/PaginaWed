@@ -212,7 +212,8 @@
         <h2 class="text-base font-bold text-white">Control de Inventario y Reposición</h2>
         <p class="text-xs text-slate-400 mt-0.5">Repone unidades rápidamente o elimina productos de prueba.</p>
 
-        <table class="mt-4 w-full text-left text-xs">
+        <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[540px] text-left text-xs">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400">
               <th class="pb-2.5 pr-3">SKU</th>
@@ -259,6 +260,7 @@
             @endforeach
           </tbody>
         </table>
+        </div>
       </div>
 
       <!-- Agregar nuevo producto -->
@@ -334,7 +336,8 @@
         <h2 class="text-base font-bold text-white">Historial de Facturas</h2>
         <p class="text-xs text-slate-400 mt-0.5">Últimas ventas procesadas en la base de datos.</p>
 
-        <table class="mt-4 w-full text-left text-xs">
+        <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[540px] text-left text-xs">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400">
               <th class="pb-2.5 pr-3">Factura</th>
@@ -378,6 +381,7 @@
             @endforelse
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   </section>

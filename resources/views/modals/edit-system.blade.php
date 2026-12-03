@@ -6,7 +6,7 @@
   data-open-on-load="{{ $errors->editSystem->any() ? '1' : '0' }}"
   class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto"
 >
-  <form id="edit-system-form" action="{{ old('_edit_action', '') }}" method="POST" enctype="multipart/form-data" class="glass-card w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl my-auto">
+  <form id="edit-system-form" action="{{ old('_edit_action', '') }}" method="POST" enctype="multipart/form-data" class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
     @csrf
     @method('PUT')
     <input type="hidden" id="edit-sys-action-backup" name="_edit_action" value="{{ old('_edit_action', '') }}" />
@@ -33,7 +33,7 @@
       <input id="edit-sys-title" name="title" type="text" required value="{{ old('title') }}" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
     </div>
 
-    <div class="grid grid-cols-2 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
         <label for="edit-sys-cat" class="block text-xs font-medium text-slate-300 mb-1">Categoría</label>
         <select id="edit-sys-cat" name="category_id" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">

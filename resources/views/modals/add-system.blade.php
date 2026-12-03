@@ -6,7 +6,7 @@
   data-open-on-load="{{ $errors->addSystem->any() ? '1' : '0' }}"
   class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto"
 >
-  <form action="{{ route('systems.store') }}" method="POST" enctype="multipart/form-data" class="glass-card w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl my-auto">
+  <form action="{{ route('systems.store') }}" method="POST" enctype="multipart/form-data" class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
     @csrf
     <div class="flex items-center justify-between">
       <h3 id="add-system-modal-title" class="text-lg font-bold text-white">Publicar nuevo sistema</h3>
@@ -30,7 +30,7 @@
       <input id="new-sys-title" name="title" type="text" required value="{{ old('title') }}" placeholder="Ej. Control de Inventario PyME" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
     </div>
 
-    <div class="grid grid-cols-2 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
         <label for="new-sys-cat" class="block text-xs font-medium text-slate-300 mb-1">Categoría</label>
         <select id="new-sys-cat" name="category_id" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">

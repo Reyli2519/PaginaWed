@@ -7,25 +7,25 @@
         Escríbenos directamente por correo, WhatsApp o envíanos los detalles de tu proyecto en el formulario y te responderemos a la brevedad.
       </p>
 
-      <div class="mt-7 space-y-3.5">
-        <div class="glass-card flex items-center justify-between gap-3 rounded-xl p-4">
+      <div class="mt-6 sm:mt-7 space-y-3.5">
+        <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl p-4">
           <div class="flex items-center gap-3 min-w-0">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
               <i data-lucide="mail" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0">
               <p class="text-xs text-slate-400">Correo electrónico</p>
-              <a href="mailto:{{ $brand->email }}" class="truncate block text-sm font-medium text-white hover:text-emerald-300 transition-colors">
+              <a href="mailto:{{ $brand->email }}" class="break-all sm:truncate block text-sm font-medium text-white hover:text-emerald-300 transition-colors">
                 {{ $brand->email }}
               </a>
             </div>
           </div>
-          <button type="button" data-copy-value="{{ $brand->email }}" data-copy-label="Correo" class="copy-btn shrink-0 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+          <button type="button" data-copy-value="{{ $brand->email }}" data-copy-label="Correo" class="copy-btn w-full sm:w-auto shrink-0 rounded-lg border border-slate-700 px-3 py-2 sm:py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
             Copiar
           </button>
         </div>
 
-        <div class="glass-card flex items-center justify-between gap-3 rounded-xl p-4">
+        <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl p-4">
           <div class="flex items-center gap-3 min-w-0">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400">
               <i data-lucide="message-circle" class="h-4 w-4"></i>
@@ -41,31 +41,31 @@
               @endif
             </div>
           </div>
-          <div class="flex shrink-0 items-center gap-1.5">
+          <div class="flex shrink-0 items-center gap-2">
             @if ($brand->whatsapp_href)
-              <a href="{{ $brand->whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition-colors">
+              <a href="{{ $brand->whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-3 py-2 sm:py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition-colors">
                 WhatsApp
               </a>
             @endif
-            <button type="button" data-copy-value="{{ $brand->phone }}" data-copy-label="Teléfono" class="copy-btn rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+            <button type="button" data-copy-value="{{ $brand->phone }}" data-copy-label="Teléfono" class="copy-btn flex-1 sm:flex-none rounded-lg border border-slate-700 px-3 py-2 sm:py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
               Copiar
             </button>
           </div>
         </div>
 
-        <div class="glass-card flex items-center justify-between rounded-xl p-4">
+        <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl p-4">
           <div class="flex items-center gap-3 min-w-0">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700/60 text-slate-200">
               <i data-lucide="github" class="h-4 w-4"></i>
             </span>
             <div class="min-w-0">
               <p class="text-xs text-slate-400">GitHub / Repositorios</p>
-              <a href="{{ $brand->github_href }}" target="_blank" rel="noopener noreferrer" class="truncate block text-sm font-medium text-emerald-300 hover:underline">
+              <a href="{{ $brand->github_href }}" target="_blank" rel="noopener noreferrer" class="break-all sm:truncate block text-sm font-medium text-emerald-300 hover:underline">
                 {{ $brand->github_display }}
               </a>
             </div>
           </div>
-          <button type="button" data-copy-value="{{ $brand->github_href }}" data-copy-label="Enlace de GitHub" class="copy-btn rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
+          <button type="button" data-copy-value="{{ $brand->github_href }}" data-copy-label="Enlace de GitHub" class="copy-btn w-full sm:w-auto shrink-0 rounded-lg border border-slate-700 px-3 py-2 sm:py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
             Copiar
           </button>
         </div>
@@ -121,7 +121,7 @@
             id="country_code"
             name="country_code"
             aria-label="Código de país"
-            class="shrink-0 border-r border-slate-700/80 bg-slate-950/90 px-2.5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer"
+            class="shrink-0 max-w-[125px] sm:max-w-none border-r border-slate-700/80 bg-slate-950/90 px-2 sm:px-2.5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer"
           >
             @foreach (\App\Http\Requests\StoreContactMessageRequest::COUNTRY_CODES as $code => $label)
               <option value="{{ $code }}" @selected(old('country_code', '+58') === $code)>{{ $label }}</option>

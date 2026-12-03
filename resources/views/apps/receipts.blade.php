@@ -118,9 +118,9 @@
 
           <div id="receipt-items-wrap" class="space-y-2">
             <div class="grid grid-cols-12 gap-2 receipt-item-row">
-              <input name="items[0][description]" type="text" required placeholder="Descripción del servicio o producto" class="col-span-6 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
-              <input name="items[0][qty]" type="number" min="1" required value="1" class="col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
-              <input name="items[0][unit_price]" type="number" step="0.01" min="0.01" required placeholder="Precio" class="col-span-4 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+              <input name="items[0][description]" type="text" required placeholder="Descripción del servicio o producto" class="col-span-12 sm:col-span-6 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+              <input name="items[0][qty]" type="number" min="1" required value="1" class="col-span-4 sm:col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+              <input name="items[0][unit_price]" type="number" step="0.01" min="0.01" required placeholder="Precio" class="col-span-8 sm:col-span-4 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
             </div>
           </div>
         </div>
@@ -186,7 +186,8 @@
       <h2 class="text-base font-bold text-white">Comprobantes digitales emitidos</h2>
       <p class="text-xs text-slate-400 mt-0.5">Haz clic en «Ver recibo» para imprimir o compartir directamente por WhatsApp.</p>
 
-      <table class="mt-4 w-full text-left text-xs">
+      <div class="mt-4 overflow-x-auto">
+      <table class="w-full min-w-[540px] text-left text-xs">
         <thead>
           <tr class="border-b border-slate-800 text-slate-400">
             <th class="pb-2.5 pr-3">Número</th>
@@ -252,6 +253,7 @@
           @endforelse
         </tbody>
       </table>
+      </div>
     </div>
   </section>
 
@@ -302,9 +304,9 @@
         const row = document.createElement('div');
         row.className = 'grid grid-cols-12 gap-2 receipt-item-row';
         row.innerHTML = `
-          <input name="items[${itemIndex}][description]" type="text" required placeholder="Descripción" class="col-span-6 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
-          <input name="items[${itemIndex}][qty]" type="number" min="1" required value="1" class="col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
-          <input name="items[${itemIndex}][unit_price]" type="number" step="0.01" min="0.01" required placeholder="Precio" class="col-span-4 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <input name="items[${itemIndex}][description]" type="text" required placeholder="Descripción" class="col-span-12 sm:col-span-6 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <input name="items[${itemIndex}][qty]" type="number" min="1" required value="1" class="col-span-4 sm:col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          <input name="items[${itemIndex}][unit_price]" type="number" step="0.01" min="0.01" required placeholder="Precio" class="col-span-8 sm:col-span-4 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none" />
         `;
         itemsWrap.appendChild(row);
         itemIndex++;

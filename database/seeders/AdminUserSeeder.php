@@ -11,7 +11,7 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         User::query()->firstOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'reyliandersongonzalezdiaz@gmail.com')],
+            ['email' => env('ADMIN_EMAIL', 'bitacoraweb02@gmail.com')],
             [
                 'name' => 'BitacoraWeb Admin',
                 'password' => Hash::make(env('ADMIN_PASSWORD', 'BitacoraAdmin2026!')),

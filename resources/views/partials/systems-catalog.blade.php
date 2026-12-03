@@ -17,23 +17,23 @@
   </div>
 
   <!-- Buscador y filtros combinables -->
-  <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div class="relative flex-1 max-w-md">
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative w-full sm:flex-1 sm:max-w-md">
       <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
       <input
         id="system-search"
         type="search"
         placeholder="Buscar por nombre, descripción o tecnología..."
         aria-label="Buscar sistemas"
-        class="w-full rounded-xl border border-slate-800 bg-slate-900/80 pl-10 pr-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+        class="w-full rounded-xl border border-slate-800 bg-slate-900/80 pl-10 pr-3.5 py-2.5 sm:py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
       />
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center justify-between sm:justify-end gap-2.5">
       <select
         id="status-filter"
         aria-label="Filtrar por estado"
-        class="rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
+        class="flex-1 sm:flex-none rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 sm:py-2 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
       >
         <option value="all">Todos los estados</option>
         <option value="En vivo">En vivo</option>

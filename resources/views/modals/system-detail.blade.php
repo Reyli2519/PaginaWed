@@ -1,5 +1,5 @@
 <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto">
-  <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl my-auto">
+  <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 shadow-2xl my-auto">
     <div class="flex items-start justify-between gap-4">
       <div>
         <span id="modal-category" class="inline-block rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300"></span>

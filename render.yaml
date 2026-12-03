@@ -29,7 +29,9 @@ services:
         value: database
       - key: CACHE_STORE
         value: database
+      - key: APP_URL
+        value: https://bitacoraweb-6mfe.onrender.com
       - key: ADMIN_EMAIL
-        value: reyliandersongonzalezdiaz@gmail.com
+        value: bitacoraweb02@gmail.com
       - key: ADMIN_PASSWORD
         value: BitacoraAdmin2026!

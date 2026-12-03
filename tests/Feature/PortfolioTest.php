@@ -24,7 +24,7 @@ class PortfolioTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('BitacoraWeb');
-        $response->assertSee('reyliandersongonzalezdiaz@gmail.com');
+        $response->assertSee('bitacoraweb02@gmail.com');
         $response->assertSee('04244969231');
         $response->assertSee('https://wa.me/584244969231');
         $response->assertSee('BitacoraPOS · Inventario y Ventas Multimoneda');
@@ -49,7 +49,7 @@ class PortfolioTest extends TestCase
     public function test_admin_can_login_create_update_and_delete_system_project(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $admin = User::query()->where('email', 'reyliandersongonzalezdiaz@gmail.com')->firstOrFail();
+        $admin = User::query()->where('email', 'bitacoraweb02@gmail.com')->firstOrFail();
         $category = Category::query()->firstOrFail();
 
         $loginResponse = $this->post(route('login.attempt'), [
@@ -100,7 +100,7 @@ class PortfolioTest extends TestCase
         $invalidResponse = $this->actingAs($admin)->put(route('brand.update'), [
             'brand_name' => 'BitacoraWeb',
             'location_badge' => 'Caracas · Venezuela',
-            'email' => 'reyliandersongonzalezdiaz@gmail.com',
+            'email' => 'bitacoraweb02@gmail.com',
             'phone' => '04244969231',
             'github_url' => 'javascript:alert(1)',
         ]);
@@ -111,7 +111,7 @@ class PortfolioTest extends TestCase
             'location_badge' => 'Caracas · Venezuela',
             'hero_title' => 'Software profesional a la medida.',
             'hero_subtitle' => 'Construimos plataformas web rápidas y seguras.',
-            'email' => 'reyliandersongonzalezdiaz@gmail.com',
+            'email' => 'bitacoraweb02@gmail.com',
             'phone' => '04244969231',
             'github_url' => 'https://github.com/Reyli2519/PaginaWed',
             'footer_note' => 'Hecho con pasión en Venezuela',

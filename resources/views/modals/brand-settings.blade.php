@@ -6,7 +6,7 @@
   data-open-on-load="{{ $errors->brandSettings->any() ? '1' : '0' }}"
   class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm overflow-y-auto"
 >
-  <form action="{{ route('brand.update') }}" method="POST" class="glass-card w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl my-auto">
+  <form action="{{ route('brand.update') }}" method="POST" class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
     @csrf
     @method('PUT')
     <div class="flex items-center justify-between">
