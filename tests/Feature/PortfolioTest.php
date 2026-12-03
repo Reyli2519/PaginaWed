@@ -248,6 +248,9 @@ class PortfolioTest extends TestCase
     public function test_pos_demo_renders_and_processes_sale_with_stock_deduction(): void
     {
         $this->seed(DatabaseSeeder::class);
+        Http::fake([
+            've.dolarapi.com/*' => Http::response(['promedio' => 932.09], 200),
+        ]);
 
         $this->get(route('demos.pos.index'))
             ->assertStatus(200)
