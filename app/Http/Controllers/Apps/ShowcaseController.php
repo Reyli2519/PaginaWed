@@ -24,14 +24,14 @@ class ShowcaseController extends Controller
             : 0;
 
         $menuItems = [
-            ['id' => 1, 'category' => 'Hamburguesas', 'name' => 'Smash Doble Cheddar', 'desc' => 'Doble carne 100% res, queso cheddar fundido, tocineta crocante y salsa de la casa en pan brioche.', 'price' => 8.50, 'badge' => 'Más pedida'],
-            ['id' => 2, 'category' => 'Hamburguesas', 'name' => 'Crispy Chicken Deluxe', 'desc' => 'Pechuga de pollo extra crujiente, lechuga fresca, pepinillos y mayonesa de ajo tostado.', 'price' => 7.50, 'badge' => null],
-            ['id' => 3, 'category' => 'Pizzas', 'name' => 'Pepperoni Artesanal (32cm)', 'desc' => 'Masa madre fermentada 24h, salsa napolitana, mozzarella fior di latte y doble pepperoni.', 'price' => 12.00, 'badge' => 'Chef'],
-            ['id' => 4, 'category' => 'Pizzas', 'name' => 'Cuatro Quesos & Albahaca', 'desc' => 'Mozzarella, parmesano, queso azul y provolone con toque de aceite de oliva.', 'price' => 13.50, 'badge' => null],
-            ['id' => 5, 'category' => 'Entradas', 'name' => 'Papas Trufadas con Queso', 'desc' => 'Porción grande de papas fritas artesanales con crema de cheddar y tocineta picada.', 'price' => 5.00, 'badge' => 'Para compartir'],
-            ['id' => 6, 'category' => 'Bebidas', 'name' => 'Limonada con Hierbabuena', 'desc' => 'Refrescante limonada natural recién exprimida con hojas de hierbabuena y hielo frappe.', 'price' => 3.00, 'badge' => null],
-            ['id' => 7, 'category' => 'Bebidas', 'name' => 'Malteada de Oreo & Vainilla', 'desc' => 'Helado cremoso de vainilla batido con galletas Oreo y crema chantilly.', 'price' => 4.50, 'badge' => null],
-            ['id' => 8, 'category' => 'Postres', 'name' => 'Brownie Tibio con Helado', 'desc' => 'Brownie de chocolate oscuro 70% acompañado de bola de helado y sirope caliente.', 'price' => 5.50, 'badge' => 'Nuevo'],
+            ['id' => 1, 'category' => 'Hamburguesas', 'name' => 'Smash Doble Cheddar', 'desc' => 'Doble carne 100% res, queso cheddar fundido, tocineta crocante y salsa de la casa en pan brioche.', 'price' => 8.50, 'badge' => 'Más pedida', 'image' => 'images/showcases/menu-burger.jpg'],
+            ['id' => 2, 'category' => 'Hamburguesas', 'name' => 'Crispy Chicken Deluxe', 'desc' => 'Pechuga de pollo extra crujiente, lechuga fresca, pepinillos y mayonesa de ajo tostado.', 'price' => 7.50, 'badge' => null, 'image' => 'images/showcases/menu-burger.jpg'],
+            ['id' => 3, 'category' => 'Pizzas', 'name' => 'Pepperoni Artesanal (32cm)', 'desc' => 'Masa madre fermentada 24h, salsa napolitana, mozzarella fior di latte y doble pepperoni.', 'price' => 12.00, 'badge' => 'Chef', 'image' => 'images/showcases/menu-pizza.jpg'],
+            ['id' => 4, 'category' => 'Pizzas', 'name' => 'Cuatro Quesos & Albahaca', 'desc' => 'Mozzarella, parmesano, queso azul y provolone con toque de aceite de oliva.', 'price' => 13.50, 'badge' => null, 'image' => 'images/showcases/menu-pizza.jpg'],
+            ['id' => 5, 'category' => 'Entradas', 'name' => 'Papas Trufadas con Queso', 'desc' => 'Porción grande de papas fritas artesanales con crema de cheddar y tocineta picada.', 'price' => 5.00, 'badge' => 'Para compartir', 'image' => 'images/showcases/menu-fries.jpg'],
+            ['id' => 6, 'category' => 'Bebidas', 'name' => 'Limonada con Hierbabuena', 'desc' => 'Refrescante limonada natural recién exprimida con hojas de hierbabuena y hielo frappe.', 'price' => 3.00, 'badge' => null, 'image' => 'images/showcases/menu-drink.jpg'],
+            ['id' => 7, 'category' => 'Bebidas', 'name' => 'Malteada de Oreo & Vainilla', 'desc' => 'Helado cremoso de vainilla batido con galletas Oreo y crema chantilly.', 'price' => 4.50, 'badge' => null, 'image' => 'images/showcases/menu-drink.jpg'],
+            ['id' => 8, 'category' => 'Postres', 'name' => 'Brownie Tibio con Helado', 'desc' => 'Brownie de chocolate oscuro 70% acompañado de bola de helado y sirope caliente.', 'price' => 5.50, 'badge' => 'Nuevo', 'image' => 'images/showcases/menu-brownie.jpg'],
         ];
 
         return view('showcases.menu-digital', compact(

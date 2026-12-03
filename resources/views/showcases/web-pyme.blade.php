@@ -41,22 +41,23 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-            <p class="text-2xl font-extrabold text-emerald-400">+1.800</p>
-            <p class="mt-1 text-xs text-slate-400">Pacientes atendidos</p>
+        <div class="lg:col-span-5 space-y-3">
+          <div class="overflow-hidden rounded-2xl border border-emerald-500/25 bg-slate-900 shadow-2xl">
+            <img
+              src="{{ asset('images/showcases/clinic-hero.jpg') }}"
+              alt="Clínica Dental Sonrisa"
+              class="aspect-video w-full object-cover"
+            />
           </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-            <p class="text-2xl font-extrabold text-cyan-400">4.9 ★</p>
-            <p class="mt-1 text-xs text-slate-400">Calificación promedio</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-            <p class="text-2xl font-extrabold text-white">8 años</p>
-            <p class="mt-1 text-xs text-slate-400">De experiencia clínica</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-            <p class="text-2xl font-extrabold text-emerald-300">Lun-Sáb</p>
-            <p class="mt-1 text-xs text-slate-400">8:00 AM – 6:00 PM</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5">
+              <p class="text-xl font-extrabold text-emerald-400">+1.800</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Pacientes atendidos</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3.5">
+              <p class="text-xl font-extrabold text-cyan-400">4.9 ★</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Calificación promedio</p>
+            </div>
           </div>
         </div>
       </div>

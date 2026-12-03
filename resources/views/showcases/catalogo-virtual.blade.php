@@ -29,15 +29,24 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="rounded-xl border border-slate-700/80 bg-slate-950/70 px-3.5 py-2 text-xs">
-            <p class="text-[10px] text-slate-400">Tasa BCV en vivo</p>
-            <p class="font-bold text-emerald-300">Bs. {{ number_format($exchangeRate, 2, ',', '.') }} / $</p>
+        <div class="flex flex-col gap-3 items-start lg:items-end">
+          <div class="w-full max-w-xs overflow-hidden rounded-2xl border border-cyan-500/25 bg-slate-900 shadow-xl">
+            <img
+              src="{{ asset('images/systems/catalogo-virtual-cover.jpg') }}"
+              alt="ModaNova Catálogo Virtual"
+              class="aspect-video w-full object-cover"
+            />
           </div>
-          <a href="{{ route('portfolio.index') }}#contacto" class="inline-flex items-center gap-1.5 rounded-xl bg-cyan-400 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition-colors">
-            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-            Quiero mi catálogo virtual
-          </a>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="rounded-xl border border-slate-700/80 bg-slate-950/70 px-3.5 py-2 text-xs">
+              <p class="text-[10px] text-slate-400">Tasa BCV en vivo</p>
+              <p class="font-bold text-emerald-300">Bs. {{ number_format($exchangeRate, 2, ',', '.') }} / $</p>
+            </div>
+            <a href="{{ route('portfolio.index') }}#contacto" class="inline-flex items-center gap-1.5 rounded-xl bg-cyan-400 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition-colors">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              Quiero mi catálogo virtual
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -58,21 +58,29 @@
     <div class="grid gap-6 lg:grid-cols-12">
       <div class="lg:col-span-8 grid gap-4 sm:grid-cols-2">
         @foreach ($menuItems as $item)
-          <article data-menu-card data-cat="{{ $item['category'] }}" class="glass-card min-w-0 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-amber-400/40 transition-all">
+          <article data-menu-card data-cat="{{ $item['category'] }}" class="group glass-card min-w-0 overflow-hidden rounded-2xl flex flex-col justify-between hover:border-amber-400/40 transition-all">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-amber-300">{{ $item['category'] }}</span>
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                <img
+                  src="{{ asset($item['image']) }}"
+                  alt="{{ $item['name'] }}"
+                  loading="lazy"
+                  class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
                 @if ($item['badge'])
-                  <span class="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                  <span class="absolute top-3 right-3 rounded-full border border-emerald-400/40 bg-slate-950/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                     {{ $item['badge'] }}
                   </span>
                 @endif
               </div>
-              <h2 class="mt-2 text-base font-bold text-white">{{ $item['name'] }}</h2>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ $item['desc'] }}</p>
+              <div class="p-5 pb-0">
+                <span class="text-[11px] font-semibold text-amber-300">{{ $item['category'] }}</span>
+                <h2 class="mt-1 text-base font-bold text-white">{{ $item['name'] }}</h2>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">{{ $item['desc'] }}</p>
+              </div>
             </div>
 
-            <div class="flex items-center justify-between border-t border-slate-800/80 pt-3">
+            <div class="p-5 pt-4 mt-4 flex items-center justify-between border-t border-slate-800/80">
               <div>
                 <p class="text-base font-extrabold text-white">${{ number_format($item['price'], 2) }}</p>
                 <p class="text-[11px] text-slate-400">Bs. {{ number_format($item['price'] * $exchangeRate, 2, ',', '.') }}</p>
