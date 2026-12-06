@@ -27,6 +27,9 @@ Route::prefix('ejemplos')->name('showcases.')->group(function () {
     Route::get('/web-pyme', [ShowcaseController::class, 'webPyme'])->name('pyme');
 });
 
+// Vista previa privada (no listada en catálogo ni en sitemap)
+Route::get('/preview/horno-28', [ShowcaseController::class, 'previewHorno28'])->name('previews.horno28');
+
 // Sistema 1: BitacoraPOS (Inventario y Ventas Multimoneda)
 Route::redirect('/demos/inventario-pos', '/apps/inventario-pos', 301);
 Route::prefix('apps/inventario-pos')->name('demos.pos.')->group(function () {

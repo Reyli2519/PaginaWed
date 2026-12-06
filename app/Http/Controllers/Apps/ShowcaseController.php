@@ -93,4 +93,27 @@ class ShowcaseController extends Controller
 
         return view('showcases.web-pyme', compact('brand', 'unreadMessagesCount'));
     }
+
+    /**
+     * Vista previa privada (no listada ni indexada) para presentación comercial.
+     */
+    public function previewHorno28(): View
+    {
+        $brand = BrandSetting::current();
+        $bcvInfo = $this->bcvRateService->getOfficialRate();
+        $exchangeRate = (float) ($bcvInfo['rate'] ?? BcvRateService::FALLBACK_RATE);
+
+        $menuItems = [
+            ['id' => 1, 'category' => 'Tortas', 'name' => 'Torta Tres Leches Artesanal', 'desc' => 'Bizcocho esponjoso bañado en mezcla de tres leches, merengue suave y toque de canela.', 'price' => 4.50, 'badge' => 'Favorita', 'image' => 'images/previews/horno28-tresleches.jpg'],
+            ['id' => 2, 'category' => 'Tortas', 'name' => 'Torta de Chocolate 70% Fudge', 'desc' => 'Capas húmedas de cacao oscuro rellenas y cubiertas con ganache brillante de chocolate.', 'price' => 5.00, 'badge' => 'Más pedida', 'image' => 'images/previews/horno28-chocolate.jpg'],
+            ['id' => 3, 'category' => 'Tortas', 'name' => 'Red Velvet con Queso Crema', 'desc' => 'Suave bizcocho aterciopelado con frosting artesanal de queso crema y vainilla.', 'price' => 4.80, 'badge' => null, 'image' => 'images/previews/horno28-tresleches.jpg'],
+            ['id' => 4, 'category' => 'Por Encargo', 'name' => 'Torta Entera Chocolate Premium (1kg)', 'desc' => 'Ideal para cumpleaños y celebraciones. Incluye dedicatoria personalizada.', 'price' => 28.00, 'badge' => 'Por encargo', 'image' => 'images/previews/horno28-chocolate.jpg'],
+            ['id' => 5, 'category' => 'Cafés', 'name' => 'Capuchino Artesanal', 'desc' => 'Espresso doble de tueste medio con leche vaporizada cremosa y arte latte.', 'price' => 3.00, 'badge' => 'Especialidad', 'image' => 'images/previews/horno28-cappuccino.jpg'],
+            ['id' => 6, 'category' => 'Cafés', 'name' => 'Latte Vainilla / Caramelo', 'desc' => 'Café recién molido con leche sedosa y sirope artesanal (disponible frío o caliente).', 'price' => 3.50, 'badge' => null, 'image' => 'images/previews/horno28-cappuccino.jpg'],
+            ['id' => 7, 'category' => 'Bollería', 'name' => 'Croissant de Mantequilla', 'desc' => 'Horneado cada mañana, hojaldre dorado y crujiente con mantequilla pura.', 'price' => 2.80, 'badge' => 'Recién horneado', 'image' => 'images/previews/horno28-croissant.jpg'],
+            ['id' => 8, 'category' => 'Bollería', 'name' => 'Rol de Canela Glaseado', 'desc' => 'Masa brioche suave con relleno de canela aromática y glaseado tibio de vainilla.', 'price' => 3.20, 'badge' => null, 'image' => 'images/previews/horno28-croissant.jpg'],
+        ];
+
+        return view('previews.horno28', compact('brand', 'bcvInfo', 'exchangeRate', 'menuItems'));
+    }
 }
