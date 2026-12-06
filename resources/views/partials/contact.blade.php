@@ -52,23 +52,6 @@
             </button>
           </div>
         </div>
-
-        <div class="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl p-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700/60 text-slate-200">
-              <i data-lucide="github" class="h-4 w-4"></i>
-            </span>
-            <div class="min-w-0">
-              <p class="text-xs text-slate-400">GitHub / Repositorios</p>
-              <a href="{{ $brand->github_href }}" target="_blank" rel="noopener noreferrer" class="break-all sm:truncate block text-sm font-medium text-emerald-300 hover:underline">
-                {{ $brand->github_display }}
-              </a>
-            </div>
-          </div>
-          <button type="button" data-copy-value="{{ $brand->github_href }}" data-copy-label="Enlace de GitHub" class="copy-btn w-full sm:w-auto shrink-0 rounded-lg border border-slate-700 px-3 py-2 sm:py-1.5 text-xs text-slate-300 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors">
-            Copiar
-          </button>
-        </div>
       </div>
     </div>
 
