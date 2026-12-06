@@ -382,6 +382,10 @@ class PortfolioTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Sabor Urbano');
 
+        $this->get(route('showcases.menu', ['local' => 'Burger House Valencia']))
+            ->assertStatus(200)
+            ->assertSee('Burger House Valencia');
+
         $this->get(route('showcases.catalog'))
             ->assertStatus(200)
             ->assertSee('ModaNova');

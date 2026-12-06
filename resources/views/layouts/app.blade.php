@@ -64,7 +64,7 @@
     class="pointer-events-none fixed bottom-20 right-5 z-50 hidden rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 shadow-xl"
   ></div>
 
-  @if (! empty($brand?->whatsapp_href) && ! request()->routeIs('login', 'messages.*', 'admin.*'))
+  @if (! empty($brand?->whatsapp_href) && ! request()->routeIs('login', 'messages.*', 'admin.*', 'showcases.menu', 'showcases.catalog'))
     <a
       href="{{ $brand->whatsapp_href }}?text={{ rawurlencode('Hola ' . ($brand->brand_name ?? 'BitacoraWeb') . ', vi su página web y me gustaría cotizar un proyecto para mi negocio.') }}"
       target="_blank"

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BrandSetting;
 use App\Models\ContactMessage;
 use App\Services\BcvRateService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ShowcaseController extends Controller
@@ -14,7 +15,7 @@ class ShowcaseController extends Controller
     {
     }
 
-    public function menuDigital(): View
+    public function menuDigital(Request $request): View
     {
         $brand = BrandSetting::current();
         $bcvInfo = $this->bcvRateService->getOfficialRate();
@@ -22,6 +23,17 @@ class ShowcaseController extends Controller
         $unreadMessagesCount = auth()->check()
             ? ContactMessage::query()->where('status', 'nuevo')->count()
             : 0;
+
+        $customLocal = trim((string) $request->query('local', ''));
+        $restaurantName = $customLocal !== '' ? mb_substr($customLocal, 0, 60) : 'Sabor Urbano';
+
+        $customWaDigits = preg_replace('/\D+/', '', (string) $request->query('wa', ''));
+        if ($customWaDigits && str_starts_with($customWaDigits, '0')) {
+            $customWaDigits = '58' . substr($customWaDigits, 1);
+        }
+        $orderWhatsappBase = ($customWaDigits && strlen($customWaDigits) >= 10)
+            ? 'https://wa.me/' . $customWaDigits
+            : ($brand->whatsapp_href ?: 'https://wa.me/584244969231');
 
         $menuItems = [
             ['id' => 1, 'category' => 'Hamburguesas', 'name' => 'Smash Doble Cheddar', 'desc' => 'Doble carne 100% res, queso cheddar fundido, tocineta crocante y salsa de la casa en pan brioche.', 'price' => 8.50, 'badge' => 'Más pedida', 'image' => 'images/showcases/menu-burger.jpg'],
@@ -39,6 +51,8 @@ class ShowcaseController extends Controller
             'bcvInfo',
             'exchangeRate',
             'menuItems',
+            'restaurantName',
+            'orderWhatsappBase',
             'unreadMessagesCount'
         ));
     }
